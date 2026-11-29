@@ -178,19 +178,48 @@ export function calcularAvisos(prestamos, hoy) {
   return {atrasados, deHoy, deManana};
 }
 
-/* Promesas de pago para hoy que aun no se cumplen (lo que se pago desde que prometio hasta hoy) */
+/* Reparte los pagos del cliente entre sus promesas (de la fecha mas cercana a la mas lejana):
+   cada pago cuenta una sola vez. Igual que en la app (asignarPromesas). */
+export function asignarPromesas(c, prestamosCliente) {
+  const res = {};
+  const ids = prestamosCliente.map(d => d.id);
+  const pagos = [];
+  for (const d of prestamosCliente) for (const a of d.abonos || []) if (a && a.fecha) pagos.push({prestamo: d.id, fecha: a.fecha, resto: parseFloat(a.monto) || 0});
+  pagos.sort((x, y) => x.fecha < y.fecha ? -1 : x.fecha > y.fecha ? 1 : 0);
+  const proms = ((c && c.promesas) || []).filter(p => p && p.id && /^\d{4}-\d{2}-\d{2}$/.test(String(p.fecha || '')) && !p.estado)
+    .sort((x, y) => x.fecha < y.fecha ? -1 : x.fecha > y.fecha ? 1 : String(x.creado || '').localeCompare(String(y.creado || '')));
+  for (const p of proms) {
+    const monto = parseFloat(p.monto) || 0, desde = p.desde || '';
+    let falta = monto;
+    const r = {pagado: 0, completaEl: null};
+    for (const x of pagos) {
+      if (x.resto < 0.5 || x.fecha < desde || (p.prestamoId && ids.includes(p.prestamoId) && x.prestamo !== p.prestamoId)) continue;
+      if (monto > 0) {
+        const toma = Math.min(x.resto, falta);
+        x.resto -= toma; falta -= toma; r.pagado += toma;
+        if (falta < 0.5) { r.completaEl = x.fecha; break; }
+      } else { r.pagado = x.resto; x.resto = 0; r.completaEl = x.fecha; break; }
+    }
+    res[p.id] = r;
+  }
+  return res;
+}
+
+/* Promesas de pago para hoy que aun no se cumplen (cada pago cuenta una sola vez) */
 export function promesasDeHoy(clientes, prestamos, hoy) {
   const res = [];
   for (const c of clientes || []) {
+    const delCliente = (prestamos || []).filter(d => d && d.clienteId === (c && c.id));
+    let asig = null;
     for (const p of (c && c.promesas) || []) {
       if (!p || p.fecha !== hoy || p.estado) continue;   // estado: cumplida, reprogramada o cancelada
-      const lista = (prestamos || []).filter(d => d && d.clienteId === c.id && (!p.prestamoId || d.id === p.prestamoId));
+      const lista = delCliente.filter(d => !p.prestamoId || d.id === p.prestamoId);
       if (lista.length && lista.every(d => d.pagado)) continue;
-      const pagado = lista.reduce((s, d) => s + (d.abonos || []).reduce((t, a) =>
-        t + (a && a.fecha && a.fecha >= (p.desde || '') && a.fecha <= hoy ? (parseFloat(a.monto) || 0) : 0), 0), 0);
+      asig = asig || asignarPromesas(c, delCliente);
+      const a = asig[p.id] || {pagado: 0, completaEl: null};
+      if (a.completaEl) continue;
       const monto = parseFloat(p.monto) || 0;
-      if (monto > 0 ? pagado >= monto - 0.5 : pagado > 0) continue;
-      res.push({nombre: String(c.nombre || 'Cliente').split(' ').slice(0, 2).join(' '), monto: monto > 0 ? monto - pagado : 0});
+      res.push({nombre: String(c.nombre || 'Cliente').split(' ').slice(0, 2).join(' '), monto: monto > 0 ? monto - a.pagado : 0});
     }
   }
   return res;

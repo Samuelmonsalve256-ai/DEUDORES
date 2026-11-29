@@ -76,6 +76,13 @@ const clientesP = [{id: 'c1', nombre: 'JUAN PEREZ GOMEZ', promesas: [
 const prestP = [{id: 'd1', clienteId: 'c1', abonos: [{monto: 50000, fecha: '2026-10-06'}]}, {id: 'd2', clienteId: 'c2', abonos: [{monto: 100000, fecha: '2026-10-08'}]}];
 const ph = fn.promesasDeHoy(clientesP, prestP, hoy);
 ok(ph.length === 1 && ph[0].nombre === 'JUAN PEREZ' && ph[0].monto === 150000, 'promesas: solo la de hoy sin cumplir (Juan, faltan $150.000); Ana ya pago y la marcada cumplida no cuenta');
+// Varias promesas del mismo prestamo: cada pago cuenta una sola vez (no se cumplen todas con un solo pago)
+const semanal = [{id: 'c3', nombre: 'SEBASTIAN CARDENAS', promesas: ['2026-12-02', '2026-12-09', '2026-12-16'].map((f, i) => ({id: 's' + i, fecha: f, monto: 300000, desde: '2026-11-25', prestamoId: 'd3'}))}];
+const pSem = [{id: 'd3', clienteId: 'c3', abonos: [{monto: 500000, fecha: '2026-11-26'}]}];
+const asig = fn.asignarPromesas(semanal[0], pSem);
+ok(asig.s0.completaEl === '2026-11-26' && asig.s1.completaEl === null && asig.s1.pagado === 200000 && asig.s2.pagado === 0, 'promesas semanales: un pago de $500.000 cumple solo la primera; la segunda lleva $200.000 y la tercera nada');
+const ph2 = fn.promesasDeHoy(semanal, pSem, '2026-12-09');
+ok(ph2.length === 1 && ph2[0].monto === 100000, 'promesas semanales: el 9 de diciembre sí llega el aviso por los $100.000 que faltan');
 const conProm = fn.armarMensajes({atrasados: [], deHoy: [], deManana: [], promesas: ph}, {backup: {frecuencia: 'mensual', ultimo: '2026-10-01'}}, hoy);
 ok(conProm.length === 1 && conProm[0].title.startsWith('🤝') && /JUAN PEREZ \$150\.000/.test(conProm[0].body) && /tab=promesas/.test(conProm[0].url), 'promesas: llega el aviso 🤝 con nombre y valor, y abre Compromisos');
 const disc = fn.armarMensajes(Object.assign({}, av, {promesas: ph}), {avisos: {discretos: true}, backup: {frecuencia: 'mensual', ultimo: '2026-10-01'}}, hoy);

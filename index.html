@@ -3292,23 +3292,47 @@ function nuevoIdPromesa() { return 'p' + Date.now().toString(36) + Math.random()
 function prestamosDePromesa(c, p) {
   return prestamosDe(c.id).map(function(i) { return debtors[i]; }).filter(function(d) { return !p.prestamoId || d.id === p.prestamoId; });
 }
-function pagosDePromesa(c, p, hasta) {
-  var desde = p.desde || '';
-  return prestamosDePromesa(c, p).reduce(function(s, d) {
-    return s + (d.abonos || []).reduce(function(t, a) { return t + (a.fecha && a.fecha >= desde && a.fecha <= hasta ? (parseFloat(a.monto) || 0) : 0); }, 0);
-  }, 0);
+/* Reparte los pagos del cliente entre sus promesas, de la fecha mas cercana a la mas lejana.
+   Cada pago cuenta UNA sola vez: si prometio $300.000 cada miercoles y pago $500.000,
+   la primera promesa queda cumplida y la segunda lleva $200.000 abonados.
+   Solo cuentan los pagos hechos desde que se anoto la promesa y del prestamo de la promesa. */
+function asignarPromesas(c) {
+  var res = {}, ids = prestamosDe(c.id).map(function(i) { return debtors[i].id; });
+  var pagos = [];
+  prestamosDe(c.id).forEach(function(i) {
+    var d = debtors[i];
+    (d.abonos || []).forEach(function(a) { if (a && a.fecha) pagos.push({prestamo: d.id, fecha: a.fecha, resto: parseFloat(a.monto) || 0}); });
+  });
+  pagos.sort(function(x, y) { return x.fecha < y.fecha ? -1 : x.fecha > y.fecha ? 1 : 0; });
+  (c.promesas || []).filter(function(p) { return promesaValida(p) && !p.estado; })   // las marcadas a mano (cumplida, cambiada, cancelada) no toman pagos
+    .sort(function(x, y) { return x.fecha < y.fecha ? -1 : x.fecha > y.fecha ? 1 : String(x.creado || '').localeCompare(String(y.creado || '')); })
+    .forEach(function(p) {
+      var monto = parseFloat(p.monto) || 0, falta = monto, r = {pagado: 0, completaEl: null}, desde = p.desde || '';
+      for (var k = 0; k < pagos.length; k++) {
+        var x = pagos[k];
+        if (x.resto < 0.5 || x.fecha < desde || (p.prestamoId && ids.indexOf(p.prestamoId) >= 0 && x.prestamo !== p.prestamoId)) continue;
+        if (monto > 0) {
+          var toma = Math.min(x.resto, falta);
+          x.resto -= toma; falta -= toma; r.pagado += toma;
+          if (falta < 0.5) { r.completaEl = x.fecha; break; }
+        } else {   // sin valor: la cumple cualquier pago
+          r.pagado = x.resto; x.resto = 0; r.completaEl = x.fecha; break;
+        }
+      }
+      res[p.id] = r;
+    });
+  return res;
 }
+function pagadoPromesa(c, p) { var a = asignarPromesas(c)[p.id]; return a ? a.pagado : 0; }
 /* pendiente · hoy · cumplida · tarde (pago despues de la fecha) · incumplida · reprogramada · cancelada */
 function estadoPromesa(c, p) {
   if (p.estado === 'cumplida' || p.estado === 'reprogramada' || p.estado === 'cancelada') return p.estado;
-  var monto = parseFloat(p.monto) || 0;
-  var alcanza = function(x) { return monto > 0 ? x >= monto - 0.5 : x > 0; };
-  if (alcanza(pagosDePromesa(c, p, p.fecha))) return 'cumplida';
+  var a = asignarPromesas(c)[p.id] || {pagado: 0, completaEl: null};
+  if (a.completaEl) return a.completaEl <= p.fecha ? 'cumplida' : 'tarde';
   var lista = prestamosDePromesa(c, p), dl = daysLeft(p.fecha);
   var todoPagado = lista.length > 0 && lista.every(function(d) { return d.pagado; });
-  if (dl > 0) return todoPagado ? 'cumplida' : 'pendiente';
-  if (dl === 0) return todoPagado ? 'cumplida' : 'hoy';
-  return todoPagado || alcanza(pagosDePromesa(c, p, '9999-12-31')) ? 'tarde' : 'incumplida';
+  if (todoPagado) return dl >= 0 ? 'cumplida' : 'tarde';
+  return dl > 0 ? 'pendiente' : dl === 0 ? 'hoy' : 'incumplida';
 }
 var ESTADO_PROMESA = {pendiente: ['Próxima', 'pendiente'], hoy: ['Hoy', 'hoy'], cumplida: ['Cumplida', 'cumplida'], tarde: ['Pago tarde', 'tarde'],
                       incumplida: ['No cumplió', 'incumplida'], reprogramada: ['Se cambió la fecha', 'reprogramada'], cancelada: ['Cancelada', 'cancelada']};
@@ -3339,7 +3363,7 @@ function filaPromesa(x) {
   var c = x.c, p = x.p, e = ESTADO_PROMESA[x.estado] || ['', ''];
   var monto = parseFloat(p.monto) || 0;
   var lista = prestamosDePromesa(c, p);
-  var pagado = pagosDePromesa(c, p, '9999-12-31');
+  var pagado = pagadoPromesa(c, p);
   var concepto = p.prestamoId && lista[0] ? (lista[0].concepto || 'Préstamo') : '';
   var activa = x.estado === 'hoy' || x.estado === 'pendiente' || x.estado === 'incumplida';
   var avance = activa && monto > 0 && pagado > 0.5 ? '<div class="prom-avance">Ya abonó <span class="prom-monto">' + money(pagado) + '</span> · falta <span class="prom-monto">' + money(Math.max(0, monto - pagado)) + '</span></div>' : '';
@@ -3365,7 +3389,7 @@ function renderPromesas() {
   var proximas = todas.filter(function(x) { return x.estado === 'pendiente'; }).sort(porFecha);
   var historial = todas.filter(function(x) { return ['cumplida', 'tarde', 'reprogramada', 'cancelada'].indexOf(x.estado) >= 0; })
     .sort(function(a, b) { return b.p.fecha.localeCompare(a.p.fecha); });
-  var totalHoy = hoy.reduce(function(s, x) { return s + Math.max(0, (parseFloat(x.p.monto) || 0) - pagosDePromesa(x.c, x.p, '9999-12-31')); }, 0);
+  var totalHoy = hoy.reduce(function(s, x) { return s + Math.max(0, (parseFloat(x.p.monto) || 0) - pagadoPromesa(x.c, x.p)); }, 0);
 
   var html = '<div class="prom-cab">' +
     '<div><div class="prom-cab-tit">Compromisos de pago</div><div class="prom-cab-sub">Lo que tus clientes prometieron pagar cuando pidieron plazo</div></div>' +
@@ -3525,7 +3549,7 @@ function recordarPromesa(cid, pid) {
   var c = clientePorId(cid), p = c && (c.promesas || []).find(function(x) { return x.id === pid; });
   if (!p || !c.telefono) return;
   var nombre = primerNombre(c.nombre), monto = parseFloat(p.monto) || 0, dl = daysLeft(p.fecha);
-  var cuanto = monto > 0 ? ' *' + money(Math.max(0, monto - pagosDePromesa(c, p, '9999-12-31'))) + '*' : '';
+  var cuanto = monto > 0 ? ' *' + money(Math.max(0, monto - pagadoPromesa(c, p))) + '*' : '';
   var msg = dl > 0 ? 'Hola ' + nombre + ', te recuerdo que quedamos en que el *' + fechaConDia(p.fecha) + '* me pagas' + cuanto + '. ¡Gracias!'
           : dl === 0 ? 'Hola ' + nombre + ', te recuerdo que quedamos en que *hoy* me pagas' + cuanto + '. ¡Quedo pendiente, gracias!'
           : 'Hola ' + nombre + ', quedamos en que el ' + fechaConDia(p.fecha) + ' me pagabas' + cuanto + ' y aún no lo he recibido. Por favor comunícate para arreglar el pago. Gracias.';
@@ -3536,7 +3560,7 @@ function abonoDePromesa(cid, pid) {
   var c = clientePorId(cid), p = c && (c.promesas || []).find(function(x) { return x.id === pid; });
   if (!p) return;
   var activos = prestamosDePromesa(c, p).filter(function(d) { return !d.pagado; });
-  var falta = Math.max(0, (parseFloat(p.monto) || 0) - pagosDePromesa(c, p, '9999-12-31'));
+  var falta = Math.max(0, (parseFloat(p.monto) || 0) - pagadoPromesa(c, p));
   if (activos.length === 1) abrirAbono(idxPorId(activos[0].id), null, falta > 0.5 ? Math.round(Math.min(falta, resumenDeudor(activos[0]).saldo)) : 0);
   else abrirPerfil(c.id);
 }
