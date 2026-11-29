@@ -634,6 +634,21 @@ const legado = [
   let prom = await evalua(E, id => { const c = clientePorId(id); return {n: (c.promesas || []).length, est: estadoPromesa(c, c.promesas[0]), f: c.promesas[0].fecha}; }, luisId);
   ok(prom.n === 1 && prom.est === 'pendiente' && prom.f === iso(1), '3.3 promesa guardada para manana (por defecto)');
   ok(/Próximas \(1\)/i.test(await E.locator('#promesas-body').innerText()) && /Le pagan el viernes/.test(await E.locator('#promesas-body').innerText()), '3.3 la pestaña Compromisos la muestra en "Proximas" con la nota');
+  // Varias promesas del mismo prestamo (una por semana) y un solo pago: no se cumplen todas
+  const sem = await evalua(E, ([f1, f2, f3, f4, hoy]) => {
+    const c = crearOBuscarCliente('Sebastian Cardenas', '1001001001', '');
+    debtors.push({id: 'dsem', clienteId: c.id, nombre: c.nombre, concepto: 'Moto', fechaPrestamo: hoy, fechaPago: f4, monto: 1200000, interes: 0,
+      cuotas: [{monto: 1200000, fecha: f4}], abonos: [], pagado: false});
+    c.promesas = [f1, f2, f3, f4].map((f, i) => ({id: 'ps' + i, fecha: f, monto: 300000, prestamoId: 'dsem', desde: hoy, creado: new Date().toISOString(), actualizado: new Date().toISOString()}));
+    const antes = c.promesas.map(p => estadoPromesa(c, p));
+    debtors[debtors.length - 1].abonos.push({id: 'asem', monto: 500000, fecha: hoy, recibo: siguienteNumeroRecibo()});
+    const despues = c.promesas.map(p => estadoPromesa(c, p)), abonado = c.promesas.map(p => pagadoPromesa(c, p));
+    debtors.pop(); clientes = clientes.filter(x => x.id !== c.id);
+    return {antes, despues, abonado};
+  }, [iso(7), iso(14), iso(21), iso(28), iso(0)]);
+  ok(sem.antes.every(e => e === 'pendiente'), 'promesas semanales: sin pagos, las 4 quedan pendientes');
+  ok(sem.despues.join() === 'cumplida,pendiente,pendiente,pendiente' && sem.abonado.join() === '300000,200000,0,0',
+     'promesas semanales: un pago de $500.000 cumple solo la primera; la segunda lleva $200.000 (' + sem.despues.join(', ') + ')');
   await guardado(E); await espera(1500); await guardado(E);
   ok(B3.vivos('deudores_clientes').some(r => (r.data.promesas || []).length === 1), '3.3 la promesa se guarda en la nube');
   await evalua(E, ([id, h]) => { const c = clientePorId(id); c.promesas[0].fecha = h; guardarClientesLocal(); persist(); renderList(); }, [luisId, iso(0)]);
