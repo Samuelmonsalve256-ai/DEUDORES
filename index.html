@@ -1883,6 +1883,21 @@ function repararDatos() {
     });
     // Archivado solo si esta pagado
     if (d.archivado && !d.pagado) { d.archivado = false; cambio = true; }
+    // Marcado como pagado pero sin el abono que lo cierra (datos de versiones anteriores):
+    // se registra ese pago final para que no salga como deuda vencida. El id es fijo para
+    // que dos dispositivos que lo reparen al mismo tiempo no lo dupliquen.
+    if (d.pagado === true && d.id) {
+      var falta = Math.round((totalDeuda(d) - totalAbonos(d)) * 100) / 100;
+      var idFinal = 'a_pagofinal_' + String(d.id).replace(/[^\w-]/g, '_');
+      if (falta > 0.5 && !(d.abonos || []).some(function(a) { return a && a.id === idFinal; })) {
+        var cuotas = d.cuotas || [], ultima = cuotas.length ? cuotas[cuotas.length - 1].fecha : '';
+        var fecha = ultima || d.fechaPago || d.fechaPrestamo || hoyISO();
+        if (fecha > hoyISO()) fecha = hoyISO();
+        if (!d.abonos) d.abonos = [];
+        d.abonos.push({id: idFinal, monto: falta, fecha: fecha, metodo: 'Sin especificar', nota: 'Pago total (estaba marcado como pagado)', creado: new Date().toISOString()});
+        cambio = true;
+      }
+    }
   });
   if (asegurarRecibos()) cambio = true;
   return cambio;
