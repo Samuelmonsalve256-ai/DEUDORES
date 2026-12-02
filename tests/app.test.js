@@ -497,6 +497,22 @@ const legado = [
   }, [carlosId, iso(-5)]);
   const cent = await evalua(E, () => { const d = debtors.find(x => x.id === 'dc'); return {pagado: d.pagado, saldo: resumenDeudor(d).saldo, est: allocateCuotas(d).map(c => c.status).join(',')}; });
   ok(cent.pagado && cent.saldo === 0 && cent.est === 'pagada,pagada,pagada', 'centavos: cuotas antiguas con centavos quedan pagadas, sin "parcial" ni saldo de centavos');
+  // Prestamo marcado "Pagado" pero sin el abono que lo cierra (datos viejos): se repara solo
+  const repPag = await evalua(E, ([fp, fv]) => {
+    const c = crearOBuscarCliente('Mejia Prueba', '9090909', '');
+    debtors.push({id: 'dmej', clienteId: c.id, nombre: c.nombre, concepto: 'DT 125', fechaPrestamo: fp, fechaPago: fv, monto: 3500000, interes: 0,
+      cuotas: [{monto: 3500000, fecha: fv}], abonos: [], pagado: true});
+    const d = debtors[debtors.length - 1];
+    const antes = allocateCuotas(d)[0].status !== 'pagada' ? 1 : 0;
+    repararDatos(); repararDatos();   // dos veces: no debe duplicar el pago
+    const r = resumenDeudor(d), pt = puntualidadPrestamo(d).cuotas[0];
+    const out = {antes, abonos: d.abonos.length, monto: d.abonos[0] && d.abonos[0].monto, saldo: r.saldo, vencido: r.vencido, atraso: pt.atraso, pagado: d.pagado};
+    actualizarPagado(d); out.sigue = d.pagado;
+    debtors.pop(); clientes = clientes.filter(x => x.id !== c.id);
+    return out;
+  }, [iso(-216), iso(-188)]);
+  ok(repPag.antes > 0 && repPag.abonos === 1 && repPag.monto === 3500000 && repPag.saldo === 0 && repPag.vencido === 0 && repPag.atraso === 0 && repPag.sigue === true,
+     'préstamo marcado "Pagado" sin el pago: se registra el pago final una sola vez y ya no sale vencido (' + JSON.stringify(repPag) + ')');
 
   // 1.5 Un prestamo archivado que vuelve a deber sale del archivo
   await evalua(E, () => { const d = debtors.find(x => x.id === 'dc'); d.archivado = true; persist(); });
