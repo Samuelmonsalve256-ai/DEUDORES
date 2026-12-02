@@ -363,12 +363,6 @@ body.tab-analisis .top-header .btn-add { display:none; }
 .hp-sub { font-size:12.5px; color:var(--text2); }
 body.con-perfil { overflow:hidden; }
 body.con-perfil .btn-add:not(.perfil-acciones .btn-add), body.con-perfil .tabs-nav { display:none !important; }
-.cal { font-size:13px; color:var(--text2); white-space:nowrap; display:inline-flex; align-items:center; gap:6px; font-weight:500; }
-.cal-est { color:#D49A1F; letter-spacing:1px; display:inline-flex; gap:1px; }
-.cal-est .est { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; opacity:.45; }
-.cal-est .est.llena { fill:currentColor; opacity:1; }
-.cal-1 .cal-est, .cal-2 .cal-est { color:var(--accent2); }
-.cal-nuevo { color:var(--text3); }
 
 /* ── Cobrar y compromisos ───────────────────────────────────────────────────── */
 .cobrar-total { display:flex; justify-content:space-between; align-items:center; gap:12px; background:var(--ink); color:#fff; border-radius:var(--radius); padding:16px 18px; margin-bottom:4px; }
@@ -699,6 +693,96 @@ body.montos-ocultos .prom-monto, body.montos-ocultos .cal-sub, body.montos-ocult
 .scan-disparo:active span { transform:scale(.88); }
 .scan-disparo:disabled { opacity:.35; }
 .doc-tile .doc-thumb { width:52px; height:33px; border-radius:5px; object-fit:cover; flex-shrink:0; box-shadow:0 1px 3px rgba(16,24,40,.25); }
+
+
+/* ── Puntaje en el formulario del préstamo ── */
+.form-puntaje { display:flex; align-items:center; gap:7px; margin-top:6px; font-weight:600; color:var(--text1); }
+.form-rec { margin-top:6px; padding:7px 10px; font-size:12.5px; }
+.form-rec i { font-size:16px; }
+
+/* ── Puntaje de confianza ───────────────────────────────────────────────────── */
+.pchip { display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:22px; padding:0 7px; border-radius:11px; font-size:12px; font-weight:800; color:#fff; flex-shrink:0; letter-spacing:-.01em; }
+.pchip.grande { min-width:38px; height:28px; font-size:14px; border-radius:14px; }
+.p-exc { background:#13795B; } .p-bue { background:#3E9B6E; } .p-reg { background:#B7791F; } .p-rie { background:#C2620F; } .p-alt { background:#C8423B; } .p-nue { background:#C3C9D2; }
+.nom-txt { overflow:hidden; text-overflow:ellipsis; }
+.perfil-cal { display:flex; align-items:center; gap:7px; }
+.perfil-cal-txt { font-size:13.5px; font-weight:600; color:var(--text1); }
+.pt-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; margin-bottom:14px; box-shadow:var(--shadow); }
+.pt-cab { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.pt-tit { font-weight:700; font-size:15px; display:flex; align-items:center; gap:8px; }
+.pt-tit i { font-size:19px; color:var(--text2); }
+.pt-priv { font-size:11.5px; color:var(--text3); display:inline-flex; align-items:center; gap:4px; }
+.pt-top { display:flex; align-items:center; gap:14px; margin:4px 0 10px; }
+.pt-gauge { width:120px; flex-shrink:0; }
+.pt-mas { margin-top:10px; }
+.pt-mas summary { cursor:pointer; list-style:none; font-size:13.5px; font-weight:600; color:var(--text1); display:flex; align-items:center; justify-content:center; gap:6px; padding:9px; border-radius:10px; background:var(--surface2); }
+.pt-mas summary::-webkit-details-marker { display:none; }
+.pt-mas summary::after { content:'\ea5f'; font-family:'tabler-icons'; font-size:16px; transition:transform .15s; }
+.pt-mas[open] summary::after { transform:rotate(180deg); }
+.pt-mas[open] summary { margin-bottom:4px; }
+.pt-nivel { display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
+.pt-etq { color:#fff; font-weight:800; font-size:17px; padding:5px 14px; border-radius:99px; letter-spacing:-.01em; }
+.pt-tend { font-size:12.5px; font-weight:600; color:var(--text2); display:inline-flex; align-items:center; gap:4px; }
+.pt-tend.sube { color:var(--accent); } .pt-tend.baja { color:var(--accent2); }
+.pt-rec { display:flex; gap:9px; align-items:center; border-radius:12px; padding:9px 12px; font-size:13px; font-weight:600; }
+.pt-rec i { font-size:19px; flex-shrink:0; }
+.pt-rec.bien { background:var(--accent-l); color:var(--accent-d); } .pt-rec.medio { background:var(--amber-l); color:var(--amber-d); }
+.pt-rec.mal { background:var(--red-l); color:var(--red-d); } .pt-rec.neutro { background:var(--surface2); color:var(--text1); }
+.pt-sub { font-size:12.5px; font-weight:700; color:var(--text2); margin:16px 0 8px; text-transform:uppercase; letter-spacing:.04em; }
+.pt-fac { margin-bottom:11px; }
+.pt-fac-cab { display:flex; justify-content:space-between; align-items:center; font-size:13.5px; font-weight:600; }
+.pt-fac-cab span { display:inline-flex; align-items:center; gap:6px; }
+.pt-fac-cab i { font-size:16px; color:var(--text3); }
+.pt-fac-cab em { font-style:normal; font-weight:500; font-size:11.5px; color:var(--text3); }
+.pt-fac-cab strong { font-size:12.5px; color:var(--text2); }
+.pt-barra { height:7px; border-radius:99px; background:var(--surface3); overflow:hidden; margin:5px 0 3px; }
+.pt-barra div { height:100%; border-radius:99px; }
+.pt-frase { font-size:12.5px; color:var(--text2); }
+.pt-dots { display:flex; gap:6px; flex-wrap:wrap; }
+.pt-dot { width:18px; height:18px; border-radius:50%; display:inline-block; }
+.pt-dot.antes, .pt-dot.atiempo { background:var(--accent); } .pt-dot.tarde { background:var(--accent3); } .pt-dot.mora { background:var(--accent2); }
+.pt-ley { display:flex; gap:12px; flex-wrap:wrap; font-size:11.5px; color:var(--text3); margin-top:7px; }
+.pt-ley span { display:inline-flex; align-items:center; gap:5px; }
+.pt-ley .pt-dot { width:9px; height:9px; }
+.pt-ins { display:flex; gap:6px; flex-wrap:wrap; margin-top:14px; }
+.pt-in { font-size:12px; font-weight:600; padding:4px 10px; border-radius:99px; display:inline-flex; align-items:center; gap:5px; }
+.pt-in i { font-size:14px; }
+.pt-in.bien { background:var(--accent-l); color:var(--accent-d); } .pt-in.mal { background:var(--red-l); color:var(--red-d); }
+@media (max-width:640px) { .pt-gauge { width:112px; } .pt-etq { font-size:15px; } }
+
+
+/* ── Tarjeta de calificacion de credito (estilo banco, compacta) ───────────── */
+.cr-card { position:relative; overflow:hidden; border-radius:16px; padding:12px 14px 14px; margin:14px 0 6px; color:#fff; cursor:pointer;
+  background:radial-gradient(120% 160% at 100% 0%, #24303F 0%, #121820 60%, #0B0F14 100%); box-shadow:0 10px 26px -14px rgba(14,17,22,.55); transition:transform .12s; }
+.cr-card:active { transform:scale(.99); }
+.cr-cab { display:flex; justify-content:space-between; align-items:center; font-size:11px; color:rgba(255,255,255,.6); letter-spacing:.05em; text-transform:uppercase; font-weight:600; }
+.cr-marca { display:inline-flex; align-items:center; gap:6px; } .cr-marca > i:first-child { font-size:15px; color:#5FD4A8; }
+.cr-candado { font-size:12px; opacity:.7; }
+.cr-ver { display:inline-flex; align-items:center; gap:2px; text-transform:none; letter-spacing:0; font-size:12.5px; color:rgba(255,255,255,.85); font-weight:600; }
+.cr-ver i { font-size:15px; }
+.cr-main { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:8px 0 10px; }
+.cr-score { display:flex; align-items:center; gap:10px; }
+.cr-score strong { font-size:34px; line-height:1; font-weight:800; letter-spacing:-.03em; }
+.cr-score-txt { display:flex; flex-direction:column; align-items:flex-start; gap:3px; }
+.cr-nivel { font-size:12px; font-weight:700; padding:2px 9px; border-radius:99px; color:#fff; }
+.cr-score em { font-style:normal; font-size:11.5px; display:inline-flex; align-items:center; gap:2px; }
+.cr-score em.sube { color:#5FD4A8; } .cr-score em.baja { color:#FF8A80; }
+.cr-cupo { text-align:right; display:flex; flex-direction:column; gap:1px; }
+.cr-cupo span { font-size:11.5px; color:rgba(255,255,255,.6); }
+.cr-cupo strong { font-size:18px; font-weight:750; letter-spacing:-.02em; }
+.cr-escala { position:relative; }
+.cr-barra { display:grid; grid-template-columns:30fr 20fr 20fr 15fr 15fr; gap:3px; height:5px; }
+.cr-barra i { border-radius:99px; opacity:.85; }
+.cr-marca-pos { position:absolute; top:-4px; width:13px; height:13px; margin-left:-6.5px; border-radius:50%; background:#fff; border:3px solid #0B0F14; box-shadow:0 0 0 1.5px #fff; }
+.inf-kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:12px; }
+.inf-kpi { background:var(--surface2); border-radius:10px; padding:8px 10px; display:flex; flex-direction:column; min-width:0; }
+.inf-kpi span { font-size:11.5px; color:var(--text3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.inf-kpi strong { font-size:14.5px; font-weight:700; white-space:nowrap; }
+@media (max-width:640px) { .inf-kpis { grid-template-columns:1fr 1fr; } }
+.inf-top { display:flex; gap:12px; align-items:center; margin-bottom:12px; }
+.inf-top .pchip.grande { min-width:52px; height:52px; border-radius:16px; font-size:22px; }
+.inf-top strong { display:block; font-size:18px; } .inf-top span { font-size:12.5px; color:var(--text3); }
+.inf-nota { font-size:11.5px; color:var(--text3); margin-top:16px; line-height:1.5; }
 
 /* ── Colores con significado (para no confundirse) ──────────────────────────────
    verde = cobrado/pagado · rojo = vencido/por cobrar · ámbar = hoy · naranja = pronto
@@ -1125,6 +1209,14 @@ body.montos-ocultos .gr-leyenda strong, body.montos-ocultos .gr-caja text.gr-eje
 </div>
 
 <!-- VER COMPROBANTE -->
+<div class="overlay" id="informe-overlay" style="z-index:480" onclick="if(event.target===this) this.classList.remove('open')">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-header"><div><div class="mes-panel-label">Informe de crédito</div><span class="modal-title" id="informe-titulo"></span></div>
+      <button class="modal-close" onclick="document.getElementById('informe-overlay').classList.remove('open')" aria-label="Cerrar"><i class="ti ti-x"></i></button></div>
+    <div id="informe-cuerpo"></div>
+  </div>
+</div>
+
 <div class="overlay" id="foto-overlay" style="z-index:650" onclick="if(event.target===this) cerrarFoto()">
   <div class="modal" style="max-width:640px;text-align:center">
     <div class="modal-header"><span class="modal-title" id="foto-titulo">Comprobante</span><button class="modal-close" onclick="cerrarFoto()" aria-label="Cerrar"><i class="ti ti-x"></i></button></div>
@@ -2341,10 +2433,10 @@ function abonosOrdenados(d) {
   return (d.abonos || []).map(function(a, k) { return {a: a, k: k}; }).filter(function(x) { return x.a && x.a.fecha; })
     .sort(function(x, y) { return String(x.a.fecha).localeCompare(String(y.a.fecha)) || String(x.a.creado || '').localeCompare(String(y.a.creado || '')) || x.k - y.k; });
 }
-function puntualidadPrestamo(d) {
-  var hoy = hoyISO();
+function puntualidadPrestamo(d, hasta) {
+  var hoy = hasta || hoyISO();
   var cuotas = (d.cuotas || []).length ? d.cuotas : (d.fechaPago ? [{monto: totalDeuda(d), fecha: d.fechaPago}] : []);
-  var orden = abonosOrdenados(d), acum = 0;
+  var orden = abonosOrdenados(d).filter(function(x) { return !hasta || x.a.fecha <= hasta; }), acum = 0;
   orden.forEach(function(x) { x.ini = acum; acum += parseFloat(x.a.monto) || 0; x.fin = acum; });
   var acumC = 0;
   var lista = cuotas.map(function(q, i) {
@@ -2529,7 +2621,7 @@ function tarjetaCliente(c, r, resumenes) {
       '<div class="debtor-left">' +
         avatarHTML(c, 'avatar') +
         '<div class="debtor-text">' +
-          '<div class="debtor-name">' + (c.noPrestar ? '<span class="np-tag" title="No prestar"><i class="ti ti-ban"></i></span> ' : '') + esc(c.nombre) + '</div>' +
+          '<div class="debtor-name">' + (c.noPrestar ? '<span class="np-tag" title="No prestar"><i class="ti ti-ban"></i></span> ' : '') + '<span class="nom-txt">' + esc(c.nombre) + '</span>' + circuloPuntaje(puntajeCliente(c)) + '</div>' +
           '<div class="debtor-concept">' + sub + '</div>' +
         '</div>' +
       '</div>' +
@@ -2834,7 +2926,6 @@ function renderPerfil(primeraVez) {
   var abrir = function(i) { return primeraVez ? (activos.length === 1 && activos[0] === i) : !!abiertas[debtors[i].id]; };
 
   var tel = c.telefono ? limpiarTel(c.telefono) : '';
-  var cal = calificacionCliente(c);
   var fotoPend = fotoPendiente(claveFotoCliente(c.id, 'foto'));
   var html =
     '<div class="perfil-cab">' +
@@ -2842,13 +2933,12 @@ function renderPerfil(primeraVez) {
         '<span class="perfil-foto-cam">' + (fotoPend ? '<i class="ti ti-cloud-upload"></i>' : '<i class="ti ti-camera"></i>') + '</span></button>' +
       '<div class="perfil-datos">' +
         '<div class="perfil-nombre">' + esc(c.nombre) + '</div>' +
-        '<div class="perfil-cal" title="' + esc(cal.detalle) + '">' + estrellasHTML(cal, true) + '</div>' +
+        '<div class="perfil-cal">' + circuloPuntaje(puntajeCliente(c)) + ' <span class="perfil-cal-txt">' + puntajeCliente(c).nivel.nombre + '</span></div>' +
         '<div class="perfil-sub">' + (c.cedula ? 'C.C. ' + esc(c.cedula) : 'Sin cédula') + (c.telefono ? ' &middot; ' + esc(c.telefono) : '') + '</div>' +
         (c.direccion ? '<div class="perfil-sub"><i class="ti ti-map-pin"></i> ' + esc(c.direccion) + '</div>' : '') +
       '</div>' +
     '</div>' +
     (c.noPrestar ? '<div class="perfil-noprestar"><i class="ti ti-ban"></i> <strong>No prestar.</strong> ' + (c.noPrestarMotivo ? esc(c.noPrestarMotivo) : 'Esta en tu lista de no confiables.') + '</div>' : '') +
-    (cal.estrellas ? '<div class="perfil-cal-detalle">' + esc(cal.detalle) + '</div>' : '') +
     (c.notas ? '<div class="perfil-notas">' + esc(c.notas).replace(/\n/g, '<br>') + '</div>' : '') +
     '<div class="perfil-contacto">' +
       (tel ? '<a class="btn-sm btn-wa" href="https://wa.me/' + tel + '" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>' +
@@ -2866,7 +2956,8 @@ function renderPerfil(primeraVez) {
       '<button class="btn-add" onclick="openModal(null, \'' + escJs(c.id) + '\')"><i class="ti ti-plus"></i>Nuevo préstamo</button>' +
       (r.activos ? '<button class="btn-sm" onclick="abrirPromesa(\'' + escJs(c.id) + '\')"><i class="ti ti-calendar-check"></i> Promesa de pago</button>' : '') +
       '<button class="btn-sm" onclick="estadoCuentaPDF(\'' + escJs(c.id) + '\')"><i class="ti ti-file-text"></i> Estado de cuenta PDF</button>' +
-    '</div>';
+    '</div>' +
+    tarjetaCredito(c);
 
   // Compromisos de pago de esta persona que siguen abiertos
   var proms = promesasActivasDe(c).map(function(p) { return {c: c, p: p, estado: estadoPromesa(c, p)}; });
@@ -3252,51 +3343,175 @@ function escanerGuardar() {
   }, 'image/jpeg', 0.9);
 }
 
-/* ════════════════════ CALIFICACION DEL CLIENTE (automatica) ════════════════════
-   Mira cada cuota que ya vencio: cuantos dias despues de su fecha se termino de pagar
-   (o cuantos lleva sin pagarse). Las promesas de pago que no cumplio bajan la nota. */
-function calificacionCliente(c) {
-  var hoy = hoyISO(), suma = 0, n = 0, aTiempo = 0, diasAtraso = 0, conAtraso = 0;
-  prestamosDe(c.id).forEach(function(i) {
+
+
+/* ════════════════════ PUNTAJE DE CONFIANZA (0 a 100) ════════════════════
+   Como el de las centrales de riesgo, pero con tus datos. Cinco factores:
+   puntualidad 40 · mora actual 25 · promesas 15 · historial 10 · forma de pagar 10.
+   Es solo para ti: no sale en recibos ni en el estado de cuenta. */
+var NIVELES_PUNTAJE = [
+  {min: 85, nombre: 'Excelente', clase: 'p-exc', color: '#13795B'},
+  {min: 70, nombre: 'Bueno', clase: 'p-bue', color: '#3E9B6E'},
+  {min: 50, nombre: 'Regular', clase: 'p-reg', color: '#B7791F'},
+  {min: 30, nombre: 'Riesgoso', clase: 'p-rie', color: '#C2620F'},
+  {min: 0, nombre: 'Alto riesgo', clase: 'p-alt', color: '#C8423B'}
+];
+function nivelPuntaje(n) { return n === null ? {nombre: 'Nuevo', clase: 'p-nue', color: '#8A93A1'} : NIVELES_PUNTAJE.filter(function(x) { return n >= x.min; })[0]; }
+function notaAtraso(dias) { return dias <= 0 ? 1 : dias <= 3 ? 0.85 : dias <= 7 ? 0.65 : dias <= 15 ? 0.4 : dias <= 30 ? 0.2 : 0; }
+function puntajeCliente(c, hasta) {
+  var hoy = hasta || hoyISO(), idxs = prestamosDe(c.id);
+  var evaluadas = [], mora = {n: 0, valor: 0, max: 0}, pagados = 0, primera = null, abonos = 0, cuotasPagadas = 0, antes = 0;
+  idxs.forEach(function(i) {
     var d = debtors[i];
-    var cuotas = (d.cuotas || []).length ? d.cuotas : (d.fechaPago ? [{monto: totalDeuda(d), fecha: d.fechaPago}] : []);
-    var abonos = (d.abonos || []).filter(function(a) { return a && a.fecha; })
-      .sort(function(x, y) { return String(x.fecha).localeCompare(String(y.fecha)); });
-    var acumCuotas = 0, acumPagos = 0, k = 0;
-    cuotas.forEach(function(q) {
+    if (!d.fechaPrestamo || d.fechaPrestamo > hoy) return;
+    if (!primera || d.fechaPrestamo < primera) primera = d.fechaPrestamo;
+    var pt = puntualidadPrestamo(d, hasta);
+    abonos += pt.abonos.length;
+    var todas = pt.cuotas.length > 0 && pt.cuotas.every(function(q) { return q.pagadaEl; });
+    if (todas) pagados++;
+    pt.cuotas.forEach(function(q) {
       if (!q.fecha) return;
-      acumCuotas += parseFloat(q.monto) || 0;
-      // Fecha del abono con el que lo pagado alcanzo esta cuota
-      while (k < abonos.length && acumPagos < acumCuotas - 0.5) { acumPagos += parseFloat(abonos[k].monto) || 0; k++; }
-      var pagadaEl = acumPagos >= acumCuotas - 0.5 && k > 0 ? abonos[k - 1].fecha : (acumPagos >= acumCuotas - 0.5 ? q.fecha : null);
-      var atraso;
-      if (pagadaEl) atraso = Math.max(0, diasEntreISO(q.fecha, pagadaEl));
-      else if (q.fecha < hoy) atraso = diasEntreISO(q.fecha, hoy);
-      else return;   // aun no vence: no cuenta
-      n++;
-      if (atraso <= 2) { suma += 1; aTiempo++; }
-      else { suma += atraso <= 7 ? 0.75 : atraso <= 15 ? 0.5 : atraso <= 30 ? 0.25 : 0; conAtraso++; diasAtraso += atraso; }
+      if (q.pagadaEl) {
+        cuotasPagadas++;
+        if (q.dias < 0) antes++;
+        if (q.fecha <= hoy || q.dias < 0) evaluadas.push({fecha: q.fecha, dias: q.dias, pagada: true, num: q.num, concepto: d.concepto});
+      } else if (q.atraso > 0) {
+        evaluadas.push({fecha: q.fecha, dias: q.atraso, pagada: false, num: q.num, concepto: d.concepto});
+        mora.n++; mora.valor += q.restante; mora.max = Math.max(mora.max, q.atraso);
+      }
     });
   });
-  var fallidas = 0;
-  (c.promesas || []).forEach(function(p) { if (!promesaValida(p)) return; var e = estadoPromesa(c, p); if (e === 'incumplida' || e === 'reprogramada') fallidas++; else if (e === 'tarde') fallidas += 0.5; });
-  if (!n && !fallidas) return {estrellas: 0, etiqueta: 'Cliente nuevo', detalle: 'Aún no tiene cuotas vencidas para calificar.'};
-  var nota = n ? suma / n : 1;
-  nota = Math.max(0, nota - Math.min(0.4, fallidas * 0.1));
-  var estrellas = Math.max(1, Math.min(5, Math.round(1 + 4 * nota)));
-  var etiqueta = ['', 'Mal pagador', 'Se atrasa seguido', 'Regular', 'Buen pagador', 'Excelente pagador'][estrellas];
-  var partes = [];
-  if (n) partes.push(aTiempo + ' de ' + n + ' cuota' + (n === 1 ? '' : 's') + ' a tiempo');
-  if (conAtraso) partes.push('atraso promedio ' + Math.round(diasAtraso / conAtraso) + ' día' + (Math.round(diasAtraso / conAtraso) === 1 ? '' : 's'));
-  if (fallidas) partes.push(Math.ceil(fallidas) + ' promesa' + (Math.ceil(fallidas) === 1 ? '' : 's') + ' sin cumplir');
-  return {estrellas: estrellas, etiqueta: etiqueta, detalle: partes.join(' · ')};
+  // Promesas (las que ya pasaron su fecha)
+  var prom = {n: 0, suma: 0, falla: 0, tarde: 0};
+  (c.promesas || []).forEach(function(p) {
+    if (!promesaValida(p) || p.fecha > hoy) return;
+    var e = estadoPromesa(c, p), v = {cumplida: 1, tarde: 0.5, reprogramada: 0.3, incumplida: 0}[e];
+    if (v === undefined) return;
+    prom.n++; prom.suma += v; if (e === 'tarde') prom.tarde++; else if (v < 1) prom.falla++;
+  });
+  var r = {puntaje: null, nivel: nivelPuntaje(null), factores: [], historial: [], insignias: [], evaluadas: evaluadas.length};
+  r.historial = evaluadas.slice().sort(function(a, b) { return a.fecha < b.fecha ? -1 : 1; }).slice(-12).map(function(q) {
+    return {fecha: q.fecha, clase: !q.pagada ? 'mora' : q.dias < 0 ? 'antes' : q.dias === 0 ? 'atiempo' : q.dias <= 7 ? 'tarde' : 'mora',
+      txt: 'Cuota ' + q.num + (q.concepto ? ' · ' + q.concepto : '') + ' · ' + (q.pagada ? (q.dias < 0 ? 'pagada ' + txtDias(-q.dias) + ' antes' : q.dias === 0 ? 'pagada a tiempo' : 'pagada ' + txtDias(q.dias) + ' tarde') : 'sin pagar, ' + txtDias(q.dias) + ' de atraso')};
+  });
+  if (!evaluadas.length) return r;
+  // 1. Puntualidad
+  var aTiempo = evaluadas.filter(function(q) { return q.pagada && q.dias <= 0; }).length;
+  var conAtraso = evaluadas.filter(function(q) { return q.dias > 0; });
+  var prom1 = evaluadas.reduce(function(s2, q) { return s2 + notaAtraso(q.dias); }, 0) / evaluadas.length;
+  var promDias = conAtraso.length ? Math.round(conAtraso.reduce(function(s2, q) { return s2 + q.dias; }, 0) / conAtraso.length) : 0;
+  r.factores.push({nombre: 'Puntualidad', peso: 40, valor: prom1, ico: 'clock-check',
+    frase: 'Pagó ' + aTiempo + ' de ' + evaluadas.length + ' cuota' + (evaluadas.length === 1 ? '' : 's') + ' a tiempo' + (promDias ? ' · se atrasa ' + txtDias(promDias) + ' en promedio' : '')});
+  // 2. Mora actual
+  var vMora = mora.max === 0 ? 1 : mora.max <= 7 ? 0.7 : mora.max <= 15 ? 0.45 : mora.max <= 30 ? 0.25 : mora.max <= 60 ? 0.1 : 0;
+  r.factores.push({nombre: 'Mora actual', peso: 25, valor: vMora, ico: 'alert-triangle',
+    frase: mora.n ? 'Tiene ' + mora.n + ' cuota' + (mora.n === 1 ? '' : 's') + ' vencida' + (mora.n === 1 ? '' : 's') + ' por ' + money(mora.valor) + ', la más antigua con ' + txtDias(mora.max) : 'No tiene cuotas vencidas'});
+  // 3. Promesas
+  var vProm = prom.n ? prom.suma / prom.n : 0.85;
+  r.factores.push({nombre: 'Promesas', peso: 15, valor: vProm, ico: 'calendar-check',
+    frase: prom.n ? 'Cumplió a tiempo ' + (prom.n - prom.falla - prom.tarde) + ' de ' + prom.n + ' promesa' + (prom.n === 1 ? '' : 's') + (prom.tarde ? ' · ' + (prom.tarde === 1 ? '1 la pagó tarde' : prom.tarde + ' las pagó tarde') : '') + (prom.falla ? ' · ' + (prom.falla === 1 ? '1 no la cumplió' : prom.falla + ' no las cumplió') : '') : 'No ha tenido que pedir plazo'});
+  // 4. Historial
+  var meses = primera ? Math.max(0, diasEntreISO(primera, hoy) / 30) : 0;
+  var pagadoTotal = idxs.reduce(function(s2, i) { return s2 + pt0(debtors[i]); }, 0);
+  function pt0(d) { return (d.abonos || []).filter(function(a) { return a.fecha && a.fecha <= hoy; }).reduce(function(t, a) { return t + (parseFloat(a.monto) || 0); }, 0); }
+  r.factores.push({nombre: 'Historial', peso: 10, valor: 0.5 * Math.min(1, pagados / 3) + 0.5 * Math.min(1, meses / 12), ico: 'history',
+    frase: pagados + ' préstamo' + (pagados === 1 ? '' : 's') + ' pagado' + (pagados === 1 ? '' : 's') + ' · te ha pagado ' + money(pagadoTotal) + (primera ? ' · cliente desde ' + MESES[parseInt(primera.slice(5, 7), 10) - 1].toLowerCase() + ' ' + primera.slice(0, 4) : '')});
+  // 5. Forma de pagar
+  var completas = abonos ? Math.min(1, cuotasPagadas / abonos) : 1, pctAntes = cuotasPagadas ? antes / cuotasPagadas : 0;
+  r.factores.push({nombre: 'Forma de pagar', peso: 10, valor: Math.min(1, completas * 0.75 + pctAntes * 0.25 + (completas >= 1 ? 0.1 : 0)), ico: 'coins',
+    frase: (completas >= 0.9 ? 'Paga las cuotas completas' : 'Suele pagar por partes (' + abonos + ' abonos para ' + cuotasPagadas + ' cuotas)') + (antes ? ' · adelantó ' + antes + ' cuota' + (antes === 1 ? '' : 's') : '')});
+  r.puntaje = Math.round(r.factores.reduce(function(s2, f) { return s2 + f.peso * f.valor; }, 0));
+  r.stats = {aTiempo: aTiempo, evaluadas: evaluadas.length, moraMax: mora.max, moraValor: mora.valor, promOk: prom.n - prom.falla - prom.tarde, promN: prom.n, meses: Math.floor(meses), pagados: pagados};
+  r.nivel = nivelPuntaje(r.puntaje);
+  // Insignias
+  var pagadasEv = evaluadas.filter(function(q) { return q.pagada; });
+  if (antes >= 2 && antes / Math.max(1, cuotasPagadas) >= 0.5) r.insignias.push({txt: 'Paga antes de tiempo', ico: 'rocket', bien: true});
+  if (pagadasEv.length >= 3 && !conAtraso.length) r.insignias.push({txt: 'Nunca se ha atrasado', ico: 'shield-check', bien: true});
+  if (prom.n && !prom.falla && !prom.tarde) r.insignias.push({txt: 'Cumple sus promesas', ico: 'heart-handshake', bien: true});
+  if (pagados) r.insignias.push({txt: pagados + ' préstamo' + (pagados === 1 ? '' : 's') + ' pagado' + (pagados === 1 ? '' : 's'), ico: 'circle-check', bien: true});
+  if (primera) r.insignias.push({txt: 'Cliente desde ' + MESES[parseInt(primera.slice(5, 7), 10) - 1].toLowerCase() + ' ' + primera.slice(0, 4), ico: 'calendar', bien: true});
+  if (conAtraso.length / evaluadas.length > 0.5) r.insignias.push({txt: 'Se atrasa seguido', ico: 'clock-exclamation', bien: false});
+  if (prom.falla >= 2) r.insignias.push({txt: 'Ha fallado ' + prom.falla + ' promesas', ico: 'calendar-x', bien: false});
+  if (mora.n) r.insignias.push({txt: 'En mora', ico: 'alert-triangle', bien: false});
+  return r;
 }
-function estrellasHTML(cal, conTexto) {
-  if (!cal.estrellas) return '<span class="cal cal-nuevo">' + (conTexto ? '<i class="ti ti-sparkles"></i> ' + cal.etiqueta : 'Nuevo') + '</span>';
-  var e = '';
-  var punta = '<path d="M12 3.2l2.6 5.5 6 .7-4.4 4.2 1.2 6L12 16.7l-5.4 2.9 1.2-6-4.4-4.2 6-.7z"/>';
-  for (var i = 1; i <= 5; i++) e += '<svg class="est' + (i <= cal.estrellas ? ' llena' : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + punta + '</svg>';
-  return '<span class="cal cal-' + cal.estrellas + '"><span class="cal-est">' + e + '</span>' + (conTexto ? ' ' + cal.etiqueta : '') + '</span>';
+/* Cuanto prestarle, segun el puntaje y lo que ya pago bien */
+function recomendacionPuntaje(c, r) {
+  var idxs = prestamosDe(c.id), maxBien = 0, maxPrest = 0;
+  idxs.forEach(function(i) {
+    var d = debtors[i], m = parseFloat(d.monto) || 0;
+    maxPrest = Math.max(maxPrest, m);
+    var q = puntualidadPrestamo(d).cuotas;
+    if (q.length && q.every(function(x) { return x.pagadaEl && x.dias <= 3; })) maxBien = Math.max(maxBien, m);
+  });
+  var redondo = function(v) { return Math.round(v / 50000) * 50000; };
+  if (c.noPrestar) return {clase: 'mal', ico: 'ban', txt: 'Está en tu lista de no prestar'};
+  if (r.puntaje === null) return {clase: 'neutro', ico: 'sparkles', txt: 'Cliente nuevo: empieza con un monto pequeño y mira cómo paga'};
+  if (r.puntaje >= 85) return {clase: 'bien', ico: 'thumb-up', txt: 'Puedes prestarle hasta ' + money(redondo((maxBien || maxPrest) * 1.5))};
+  if (r.puntaje >= 70) return {clase: 'bien', ico: 'thumb-up', txt: 'Puedes prestarle hasta ' + money(redondo((maxBien || maxPrest) * 1.2))};
+  if (r.puntaje >= 50) return {clase: 'medio', ico: 'hand-stop', txt: 'Préstale máximo lo mismo que antes (' + money(maxPrest) + ')'};
+  if (r.puntaje >= 30) return {clase: 'medio', ico: 'hand-stop', txt: 'No le subas el monto: primero que se ponga al día'};
+  return {clase: 'mal', ico: 'ban', txt: 'No le prestes hasta que pague lo que debe'};
+}
+function circuloPuntaje(r, grande) {
+  return '<span class="pchip ' + r.nivel.clase + (grande ? ' grande' : '') + '" title="Puntaje de confianza: ' + r.nivel.nombre + '">' + (r.puntaje === null ? 'N' : r.puntaje) + '</span>';
+}
+/* Detalle del puntaje: factores, ultimas cuotas e insignias */
+function detallePuntaje(r) {
+  var det = '';
+  if (r.puntaje !== null) det += '<div class="pt-sub">Los 5 factores</div>' + r.factores.map(function(f) {
+    var pct = Math.round(f.valor * 100), colF = f.valor >= 0.8 ? 'var(--accent)' : f.valor >= 0.5 ? 'var(--accent3)' : 'var(--accent2)';
+    return '<div class="pt-fac"><div class="pt-fac-cab"><span><i class="ti ti-' + f.ico + '"></i>' + f.nombre + ' <em>' + f.peso + '%</em></span><strong>' + Math.round(f.valor * f.peso) + '/' + f.peso + '</strong></div>' +
+      '<div class="pt-barra"><div style="width:' + pct + '%;background:' + colF + '"></div></div><div class="pt-frase">' + esc(f.frase) + '</div></div>';
+  }).join('');
+  if (r.historial.length) det += '<div class="pt-sub">Últimas cuotas</div><div class="pt-dots">' + r.historial.map(function(h) {
+    return '<span class="pt-dot ' + h.clase + '" title="' + esc(dateStr(h.fecha) + ' · ' + h.txt) + '"></span>'; }).join('') + '</div>' +
+    '<div class="pt-ley"><span><i class="pt-dot antes"></i>A tiempo o antes</span><span><i class="pt-dot tarde"></i>1 a 7 días tarde</span><span><i class="pt-dot mora"></i>Mora</span></div>';
+  if (r.insignias.length) det += '<div class="pt-ins">' + r.insignias.map(function(b) { return '<span class="pt-in ' + (b.bien ? 'bien' : 'mal') + '"><i class="ti ti-' + b.ico + '"></i>' + esc(b.txt) + '</span>'; }).join('') + '</div>';
+  return det;
+}
+/* Tarjeta de calificacion de credito (estilo banco) */
+function cupoSugerido(c, r) {
+  var rec = recomendacionPuntaje(c, r), m = rec.txt.match(/\$[\d.]+/);
+  if (c.noPrestar || (r.puntaje !== null && r.puntaje < 50)) return {valor: '$0', nota: c.noPrestar ? 'En tu lista de no prestar' : r.puntaje < 30 ? 'No prestar por ahora' : 'No subir el monto'};
+  if (r.puntaje === null) return {valor: '—', nota: 'Empieza con poco'};
+  return {valor: m ? m[0] : '—', nota: r.puntaje >= 70 ? 'Puedes prestarle hasta' : 'Máximo lo mismo que antes'};
+}
+function tarjetaCredito(c) {
+  var r = puntajeCliente(c), atras = puntajeCliente(c, sumarDiasISO(hoyISO(), -90)), cupo = cupoSugerido(c, r);
+  var tend = r.puntaje !== null && atras.puntaje !== null ? r.puntaje - atras.puntaje : null;
+  var pos = r.puntaje === null ? null : Math.max(2, Math.min(98, r.puntaje));
+  return '<div class="cr-card" onclick="abrirInformeCredito(\'' + escJs(c.id) + '\')" role="button">' +
+    '<div class="cr-cab"><span class="cr-marca"><i class="ti ti-shield-check"></i>Calificación de crédito<i class="ti ti-lock cr-candado" title="Solo tú lo ves"></i></span>' +
+      '<span class="cr-ver">Ver informe<i class="ti ti-chevron-right"></i></span></div>' +
+    '<div class="cr-main">' +
+      '<div class="cr-score"><strong>' + (r.puntaje === null ? '—' : r.puntaje) + '</strong>' +
+        '<div class="cr-score-txt"><span class="cr-nivel ' + r.nivel.clase + '">' + r.nivel.nombre + '</span>' +
+        (tend === null || tend === 0 ? '' : '<em class="' + (tend > 0 ? 'sube' : 'baja') + '"><i class="ti ti-' + (tend > 0 ? 'arrow-up-right' : 'arrow-down-right') + '"></i>' + (tend > 0 ? '+' : '') + tend + ' en 3 meses</em>') + '</div></div>' +
+      '<div class="cr-cupo"><span>' + cupo.nota + '</span><strong>' + cupo.valor + '</strong></div>' +
+    '</div>' +
+    '<div class="cr-escala"><div class="cr-barra"><i class="p-alt"></i><i class="p-rie"></i><i class="p-reg"></i><i class="p-bue"></i><i class="p-exc"></i></div>' +
+      (pos === null ? '' : '<span class="cr-marca-pos" style="left:' + pos + '%"></span>') + '</div>' +
+  '</div>';
+}
+function infKpi(lbl, val, malo) { return '<div class="inf-kpi"><span>' + lbl + '</span><strong' + (malo ? ' style="color:var(--accent2)"' : '') + '>' + val + '</strong></div>'; }
+function abrirInformeCredito(cid) {
+  var c = clientePorId(cid); if (!c) return;
+  var r = puntajeCliente(c), rec = recomendacionPuntaje(c, r);
+  document.getElementById('informe-titulo').textContent = c.nombre;
+  document.getElementById('informe-cuerpo').innerHTML =
+    '<div class="inf-top"><span class="pchip grande ' + r.nivel.clase + '">' + (r.puntaje === null ? 'N' : r.puntaje) + '</span><div><strong>' + r.nivel.nombre + '</strong><span>Puntaje de confianza de 0 a 100 · ' + fechaConDia(hoyISO()) + '</span></div></div>' +
+    '<div class="pt-rec ' + rec.clase + '"><i class="ti ti-' + rec.ico + '"></i>' + esc(rec.txt) + '</div>' +
+    (r.stats ? '<div class="inf-kpis">' +
+      infKpi('Cuotas a tiempo', r.stats.aTiempo + '/' + r.stats.evaluadas, r.stats.aTiempo < r.stats.evaluadas / 2) +
+      infKpi('Mora actual', r.stats.moraMax ? txtDias(r.stats.moraMax) : 'Sin mora', r.stats.moraMax > 0) +
+      infKpi('Promesas', r.stats.promN ? r.stats.promOk + '/' + r.stats.promN : '—', r.stats.promN && r.stats.promOk < r.stats.promN) +
+      infKpi('Antigüedad', r.stats.meses >= 12 ? Math.floor(r.stats.meses / 12) + ' año' + (r.stats.meses >= 24 ? 's' : '') : r.stats.meses + ' mes' + (r.stats.meses === 1 ? '' : 'es'), false) +
+    '</div>' : '') +
+    (detallePuntaje(r) || '<div class="vacio-txt" style="margin-top:12px">Aún no hay cuotas vencidas para calificar a este cliente.</div>') +
+    '<div class="inf-nota">El puntaje se calcula solo con tus registros: puntualidad 40%, mora actual 25%, promesas 15%, historial 10% y forma de pagar 10%. Solo tú lo ves.</div>';
+  sonido('abrir');
+  document.getElementById('informe-overlay').classList.add('open');
 }
 
 /* ════════════════════ PROMESAS DE PAGO (compromisos) ════════════════════
@@ -3595,7 +3810,7 @@ function formBuscarCliente() {
   box.innerHTML = res.map(function(c) {
     var r = resumenCliente(c);
     return '<button type="button" class="sug" onclick="formElegirCliente(\'' + escJs(c.id) + '\')">' +
-      '<strong>' + (c.noPrestar ? '<i class="ti ti-ban"></i> ' : '') + esc(c.nombre) + ' ' + estrellasHTML(calificacionCliente(c), false) + '</strong><span>' + (c.cedula ? 'C.C. ' + esc(c.cedula) + ' · ' : '') +
+      '<strong>' + (c.noPrestar ? '<i class="ti ti-ban"></i> ' : '') + esc(c.nombre) + ' ' + circuloPuntaje(puntajeCliente(c)) + '</strong><span>' + (c.cedula ? 'C.C. ' + esc(c.cedula) + ' · ' : '') +
       (r.saldo > 0.5 ? 'debe <span class="monto">' + money(r.saldo) + '</span>' : r.idxs.length + ' préstamo' + (r.idxs.length === 1 ? '' : 's')) + '</span></button>';
   }).join('') + (res.length ? '<div class="sug-nota">¿Es alguno de ellos? Tócalo para agregarle el préstamo. Si no, sigue escribiendo para crear un cliente nuevo.</div>' : '');
 }
@@ -3609,9 +3824,10 @@ function formElegirCliente(id, bloqueado) {
   document.getElementById('f-cliente-elegido').style.display = 'flex';
   document.getElementById('f-cliente-nombre').textContent = c.nombre;
   // Datos, calificacion y si esta en la lista de no prestar: para decidir antes de prestar
-  var cal = calificacionCliente(c);
+  var pj = puntajeCliente(c), rec = recomendacionPuntaje(c, pj);
   document.getElementById('f-cliente-datos').innerHTML = esc([c.cedula ? 'C.C. ' + c.cedula : '', c.telefono].filter(Boolean).join(' · ') || 'Sin cédula ni teléfono') +
-    '<br>' + estrellasHTML(cal, true) +
+    '<div class="form-puntaje">' + circuloPuntaje(pj) + '<span>' + pj.nivel.nombre + '</span></div>' +
+    (!c.noPrestar && pj.puntaje !== null ? '<div class="pt-rec ' + rec.clase + ' form-rec"><i class="ti ti-' + rec.ico + '"></i>' + esc(rec.txt) + '</div>' : '') +
     (c.noPrestar ? '<div class="form-noprestar"><i class="ti ti-ban"></i> En tu lista de no prestar' + (c.noPrestarMotivo ? ': ' + esc(c.noPrestarMotivo) : '') + '</div>' : '');
   document.getElementById('f-cliente-cambiar').style.display = bloqueado ? 'none' : '';
 }
@@ -5265,14 +5481,14 @@ function renderRanking() {
   anMarcarSeg('an-rank-modo', rankModo);
   var items = clientes.map(function(c) {
     var r = resumenCliente(c);
-    return {c: c, saldo: r.saldo, total: r.total, pagado: r.pagado, pct: r.pct, n: r.idxs.length, cal: calificacionCliente(c), vencido: r.vencido};
+    return {c: c, saldo: r.saldo, total: r.total, pagado: r.pagado, pct: r.pct, n: r.idxs.length, pj: puntajeCliente(c), vencido: r.vencido};
   }).filter(function(it) { return it.n > 0; });
   if (rankModo === 'deben') {
     items = items.filter(function(it) { return it.saldo > 0.5; }).sort(function(a, b) { return b.saldo - a.saldo; });
     document.getElementById('an-rank-sub').textContent = 'Los clientes con el saldo más alto';
   } else {
-    items = items.filter(function(it) { return it.cal.estrellas; }).sort(function(a, b) { return b.cal.estrellas - a.cal.estrellas || b.pagado - a.pagado; });
-    document.getElementById('an-rank-sub').textContent = 'Los que pagan a tiempo (según su historial)';
+    items = items.filter(function(it) { return it.pj.puntaje !== null; }).sort(function(a, b) { return b.pj.puntaje - a.pj.puntaje || b.pagado - a.pagado; });
+    document.getElementById('an-rank-sub').textContent = 'Los de mejor puntaje de confianza';
   }
   if (!items.length) {
     document.getElementById('an-ranking').innerHTML = '<div class="vacio-txt">' + (rankModo === 'deben' ? 'Nadie te debe en este momento.' : 'Aún no hay cuotas pagadas para calificar a tus clientes.') + '</div>';
@@ -5285,8 +5501,8 @@ function renderRanking() {
       : '<strong>' + money(it.pagado) + '</strong><span>pagado</span>';
     return '<div class="rk" onclick="abrirPerfil(\'' + escJs(it.c.id) + '\')">' +
       '<div class="rk-num">' + (i + 1) + '</div>' + avatarHTML(it.c, 'avatar') +
-      '<div class="rk-info"><div class="rk-nom"><span>' + esc(it.c.nombre) + '</span>' + (rankModo === 'pagan' ? estrellasHTML(it.cal, false) : '') + '</div>' +
-        '<div class="rk-sub">' + (rankModo === 'pagan' ? esc(it.cal.etiqueta) : 'Ha pagado el ' + it.pct + '% de ' + money(it.total)) + '</div>' +
+      '<div class="rk-info"><div class="rk-nom"><span>' + esc(it.c.nombre) + '</span>' + circuloPuntaje(it.pj) + '</div>' +
+        '<div class="rk-sub">' + (rankModo === 'pagan' ? 'Puntaje ' + it.pj.puntaje + ' · ' + it.pj.nivel.nombre : 'Ha pagado el ' + it.pct + '% de ' + money(it.total)) + '</div>' +
         '<div class="rk-barra"><div style="width:' + it.pct + '%"></div></div></div>' +
       '<div class="rk-der">' + der + '</div>' +
     '</div>';
