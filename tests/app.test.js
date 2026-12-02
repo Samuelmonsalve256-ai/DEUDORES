@@ -612,7 +612,7 @@ const legado = [
     actualizarPagado(debtors[debtors.length - 1]); persist(); renderList();
   }, [iso(-70), iso(-40), iso(-10)]);
   const mariaId = await evalua(E, () => clientes.find(c => c.nombre === 'Maria Rios').id);
-  const calC = await evalua(E, id => calificacionCliente(clientePorId(id)), mariaId);
+  const calC = await evalua(E, id => { const r = puntajeCliente(clientePorId(id)); return {p: r.puntaje, n: r.nivel.nombre}; }, mariaId);
   // Puntualidad en recibos y estado de cuenta
   const pun = await evalua(E, ([luis, hoyMenos3, hoyMas5]) => {
     const dm = debtors.find(d => d.id === 'dm'), dl = debtors.find(d => d.id === 'dl');
@@ -633,9 +633,16 @@ const legado = [
   await evalua(E, () => { const dm = debtors.findIndex(d => d.id === 'dm'); verReciboAbono(dm, 0); });
   ok(/puntual/i.test(await E.locator('#rc-mensaje').innerText()) && /Cuota 1 de 2/.test(await E.locator('#rc-table').innerText()), 'recibo: muestra la cuota que se pagó y el mensaje');
   await evalua(E, () => cerrarRecibo());
-  const calL = await evalua(E, id => calificacionCliente(clientePorId(id)), luisId);
-  ok(calC.estrellas === 5 && /Excelente/.test(calC.etiqueta) && calL.estrellas === 1 && /Mal pagador/.test(calL.etiqueta), '3.1 calificacion: Maria (paga a tiempo) ' + calC.estrellas + '★ (' + calC.etiqueta + '), Luis ' + calL.estrellas + '★ (' + calL.etiqueta + ')');
-  ok(await E.locator('.perfil-cal .est.llena').count() >= 1, '3.1 la calificacion se ve en el perfil');
+  const calL = await evalua(E, id => { const r = puntajeCliente(clientePorId(id)); return {p: r.puntaje, n: r.nivel.nombre}; }, luisId);
+  ok(calC.p >= 85 && calC.n === 'Excelente' && calL.p < 30 && calL.n === 'Alto riesgo', '3.1 puntaje de confianza: Maria (paga a tiempo) ' + calC.p + ' ' + calC.n + ', Luis (45 días de mora) ' + calL.p + ' ' + calL.n);
+  await evalua(E, id => abrirPerfil(id), luisId);
+  await espera(300);
+  ok(await E.locator('.perfil-cal .pchip').count() === 1 && await E.locator('#perfil .cr-card').count() === 1, '3.1 el puntaje se ve junto al nombre y en la tarjeta de calificación del perfil');
+  await E.locator('#perfil .cr-card').click();
+  await E.waitForSelector('#informe-overlay.open');
+  const inf = await E.locator('#informe-cuerpo').innerText(), nk = await E.locator('#informe-cuerpo .inf-kpi').count();
+  ok(/Los 5 factores/i.test(inf) && nk === 4, '3.1 al tocar la tarjeta se abre el informe completo (' + nk + ' datos · ' + inf.slice(0, 80).replace(/\n/g, ' ') + ')');
+  await evalua(E, () => document.getElementById('informe-overlay').classList.remove('open'));
 
   // 3.3 Promesas de pago (compromisos)
   await evalua(E, () => { cerrarPerfil(); switchTab('promesas'); });
@@ -682,7 +689,7 @@ const legado = [
   await espera(200);
   const repr = await evalua(E, id => clientePorId(id).promesas.map(p => p.estado || estadoPromesa(clientePorId(id), p)), luisId);
   ok(repr.join(",") === "cumplida,reprogramada,pendiente", "3.3 nueva fecha: la promesa incumplida queda en el historial y se crea otra (" + repr + ")");
-  ok(/promesa/.test(await evalua(E, id => calificacionCliente(clientePorId(id)).detalle, luisId)), '3.1 las promesas sin cumplir bajan la calificacion');
+  ok(await evalua(E, id => puntajeCliente(clientePorId(id)).factores.find(f => f.nombre === 'Promesas').valor < 0.85, luisId), '3.1 las promesas sin cumplir bajan el puntaje');
 
   // 3.5 Lista de "no prestar"
   await evalua(E, id => { switchTab('deudores'); abrirPerfil(id); abrirClienteForm(); }, luisId);
