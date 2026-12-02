@@ -634,6 +634,9 @@ const legado = [
   ok(/puntual/i.test(await E.locator('#rc-mensaje').innerText()) && /Cuota 1 de 2/.test(await E.locator('#rc-table').innerText()), 'recibo: muestra la cuota que se pagó y el mensaje');
   await evalua(E, () => cerrarRecibo());
   const calL = await evalua(E, id => { const r = puntajeCliente(clientePorId(id)); return {p: r.puntaje, n: r.nivel.nombre}; }, luisId);
+  const fL = await evalua(E, id => Object.fromEntries(puntajeCliente(clientePorId(id)).factores.map(f => [f.nombre, [f.valor, f.frase]])), luisId);
+  ok(fL['Forma de pagar'][0] === 0 && /ningún pago/.test(fL['Forma de pagar'][1]) && fL['Historial'][0] === 0 && fL['Promesas'][0] === 0,
+     'puntaje estricto: quien no ha pagado nada no recibe puntos en forma de pagar, historial ni promesas (' + fL['Forma de pagar'][1] + ')');
   ok(calC.p >= 85 && calC.n === 'Excelente' && calL.p < 30 && calL.n === 'Alto riesgo', '3.1 puntaje de confianza: Maria (paga a tiempo) ' + calC.p + ' ' + calC.n + ', Luis (45 días de mora) ' + calL.p + ' ' + calL.n);
   await evalua(E, id => abrirPerfil(id), luisId);
   await espera(300);
@@ -704,16 +707,24 @@ const legado = [
   ok((await E.locator('#list .debtor-card').count()) === 1 && /Luis/.test(await E.locator('#list').innerText()), '3.5 el filtro muestra solo la lista de no prestar');
   await evalua(E, () => setFilter('all', document.querySelectorAll('.filter-btn')[0]));
   const nAntes = await evalua(E, () => debtors.length);
+  // Al prestarle: aviso grande que no se cierra solo y explica por que
   await evalua(E, id => openModal(null, id), luisId);
-  ok(/no prestar/i.test(await E.locator('#f-cliente-datos').innerText()), '3.5 al prestarle, el formulario avisa');
-  await E.fill('#f-concepto', 'No deberia');
-  await E.fill('#f-monto', '100000');
-  await E.click('#overlay .btn-save');
-  await E.waitForSelector('#dd-pregunta.open');
-  ok(/no prestar/i.test(await E.locator('#dd-pregunta-titulo').innerText()), '3.5 pregunta antes de guardar un prestamo nuevo');
-  await E.click('#dd-pregunta-no');
+  await E.waitForSelector('#np-alerta.open', {timeout: 5000});
+  const npTxt = await E.locator('#np-alerta').innerText();
+  ok(/NO PRESTAR/.test(npTxt) && /Lo pusiste en tu lista/i.test(npTxt), '3.5 al prestarle sale el aviso grande con el porqué');
+  ok(await E.locator('#np-alerta-si').isDisabled(), '3.5 "Prestarle de todas formas" está bloqueado hasta marcar "Entiendo el riesgo"');
+  await espera(1500);
+  ok(await E.isVisible('#np-alerta.open'), '3.5 el aviso no se quita solo');
+  await E.click('#np-alerta .np-no');
   await espera(200);
-  ok(await evalua(E, () => debtors.length) === nAntes, '3.5 "No prestar": no se crea el prestamo');
+  ok(!await E.isVisible('#overlay.open') && await evalua(E, () => debtors.length) === nAntes, '3.5 "No prestarle": se cierra el formulario y no se crea el préstamo');
+  // Si confirma, el formulario sigue y avisa en el cliente elegido
+  await evalua(E, id => openModal(null, id), luisId);
+  await E.waitForSelector('#np-alerta.open');
+  await E.check('#np-alerta-chk');
+  await E.click('#np-alerta-si');
+  await espera(200);
+  ok(await E.isVisible('#overlay.open') && /no prestar/i.test(await E.locator('#f-cliente-datos').innerText()), '3.5 si confirma, puede seguir y el formulario lo recuerda');
   await evalua(E, () => closeModal());
 
   // 1.8 Avisos discretos

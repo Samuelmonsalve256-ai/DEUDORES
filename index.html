@@ -297,7 +297,6 @@ input[type="date"] { min-height:46px; }
 .sug:hover { background:var(--surface2); }
 .sug span { font-size:12.5px; color:var(--text2); }
 .sug-nota { font-size:12px; color:var(--text3); padding:8px 12px; }
-.form-noprestar { background:var(--red-l); color:var(--red-d); border-radius:var(--radius-xs); padding:7px 10px; font-size:12.5px; margin-top:6px; display:flex; align-items:center; gap:6px; }
 body.tab-analisis .top-header .btn-add { display:none; }
 .dd-msg { font-size:13.5px; line-height:1.5; margin-bottom:12px; display:none; }
 .dd-import-opt { display:flex; gap:10px; align-items:flex-start; text-align:left; font-size:13.5px; color:var(--text2); margin-bottom:10px; cursor:pointer; }
@@ -331,8 +330,6 @@ body.tab-analisis .top-header .btn-add { display:none; }
 .perfil-cal { margin-top:4px; }
 .perfil-cal-detalle { font-size:12.5px; color:var(--text3); margin:-4px 0 12px; }
 .perfil-notas { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); padding:11px 13px; font-size:13.5px; color:var(--text2); margin-bottom:12px; }
-.perfil-noprestar { background:var(--red-l); color:var(--red-d); border-radius:var(--radius-sm); padding:10px 12px; font-size:13.5px; margin-bottom:12px; display:flex; gap:8px; align-items:flex-start; }
-.perfil-noprestar i { font-size:18px; margin-top:1px; }
 .perfil-contacto { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
 .docs-fila { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
 .doc-tile { display:flex; align-items:center; gap:10px; text-align:left; background:var(--surface); border:1px dashed var(--border2); border-radius:var(--radius-sm); padding:10px 12px; color:var(--text); cursor:pointer; min-width:0; }
@@ -781,8 +778,56 @@ body.montos-ocultos .prom-monto, body.montos-ocultos .cal-sub, body.montos-ocult
 @media (max-width:640px) { .inf-kpis { grid-template-columns:1fr 1fr; } }
 .inf-top { display:flex; gap:12px; align-items:center; margin-bottom:12px; }
 .inf-top .pchip.grande { min-width:52px; height:52px; border-radius:16px; font-size:22px; }
-.inf-top strong { display:block; font-size:18px; } .inf-top span { font-size:12.5px; color:var(--text3); }
+.inf-top strong { display:block; font-size:18px; } .inf-top div > span { font-size:12.5px; color:var(--text3); }
+.inf-top .pchip { color:#fff; font-size:22px; }
 .inf-nota { font-size:11.5px; color:var(--text3); margin-top:16px; line-height:1.5; }
+
+
+/* ── Lista de no prestar ────────────────────────────────────────────────────── */
+.np-toggle { border:1px solid var(--border2); border-radius:14px; padding:12px; margin-bottom:1rem; transition:background .15s, border-color .15s; }
+.np-toggle.on { background:var(--red-l); border-color:var(--red-m); }
+.np-fila { display:flex; align-items:center; gap:12px; cursor:pointer; }
+.np-ico { width:38px; height:38px; border-radius:11px; background:var(--surface3); color:var(--text2); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:20px; }
+.np-toggle.on .np-ico, .perfil-noprestar .np-ico { background:var(--accent2); color:#fff; }
+.np-txt { flex:1; display:flex; flex-direction:column; min-width:0; }
+.np-txt strong { font-size:14.5px; color:var(--text); }
+.np-txt span { font-size:12.5px; color:var(--text2); }
+.sw { position:relative; width:48px; height:28px; flex-shrink:0; }
+.sw input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+.sw i { position:absolute; inset:0; border-radius:99px; background:var(--border2); transition:background .15s; pointer-events:none; }
+.sw i::after { content:''; position:absolute; left:3px; top:3px; width:22px; height:22px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.25); transition:transform .15s; }
+.sw input:checked + i { background:var(--accent2); }
+.sw input:checked + i::after { transform:translateX(20px); }
+.np-lbl { display:block; font-size:12.5px; font-weight:600; color:var(--red-d); margin:12px 0 6px; }
+.np-motivos { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.np-motivos button { border:1px solid var(--red-m); background:var(--surface); color:var(--red-d); border-radius:99px; padding:5px 11px; font-size:12.5px; font-weight:500; cursor:pointer; }
+.np-input { width:100%; padding:10px 12px; border:1px solid var(--red-m); border-radius:10px; font-size:15px; background:var(--surface); }
+.perfil-noprestar { display:flex !important; align-items:center; gap:12px; background:var(--red-l); border:1px solid var(--red-m); border-radius:14px; padding:10px 12px; margin-bottom:12px; }
+.perfil-noprestar .np-txt strong { color:var(--red-d); }
+.np-quitar { border:1px solid var(--red-m); background:var(--surface); color:var(--red-d); border-radius:10px; padding:7px 12px; font-size:13px; font-weight:600; cursor:pointer; flex-shrink:0; }
+.form-noprestar { display:flex !important; gap:8px; align-items:flex-start; background:var(--red-l); border:1px solid var(--red-m); color:var(--red-d); border-radius:10px; padding:8px 10px; margin-top:6px; font-size:12.5px; }
+.form-noprestar i { font-size:17px; margin-top:1px; } .form-noprestar strong { display:block; }
+/* Aviso grande */
+.np-alerta { display:none; position:fixed; inset:0; z-index:760; background:rgba(60,10,8,.55); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  align-items:center; justify-content:center; padding:16px; overflow-y:auto; }
+.np-alerta.open { display:flex; animation:aparecer .18s ease; }
+.np-caja { position:relative; width:min(460px,100%); background:var(--surface); border-radius:24px; padding:26px 22px 20px; text-align:center; box-shadow:0 30px 80px -20px rgba(0,0,0,.6); border-top:6px solid var(--accent2); margin:auto; }
+.np-x { position:absolute; right:14px; top:14px; width:36px; height:36px; border-radius:50%; border:none; background:var(--surface2); color:var(--text2); font-size:19px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+.np-grande { width:84px; height:84px; border-radius:50%; background:var(--red-l); color:var(--accent2); display:flex; align-items:center; justify-content:center; margin:0 auto 14px; font-size:48px; box-shadow:0 0 0 8px rgba(200,66,59,.08); }
+.np-caja h2 { font-size:23px; font-weight:800; letter-spacing:-.02em; color:var(--text); }
+.np-caja > p { font-size:15px; color:var(--text1); margin:6px 0 16px; line-height:1.45; }
+.np-caja > p strong { color:var(--red-d); }
+.np-por { text-align:left; font-size:12px; font-weight:700; color:var(--text3); text-transform:uppercase; letter-spacing:.05em; margin-bottom:8px; }
+.np-razones { list-style:none; text-align:left; display:flex; flex-direction:column; gap:6px; margin-bottom:16px; }
+.np-razones li { display:flex; gap:10px; align-items:flex-start; background:var(--surface2); border-radius:12px; padding:9px 12px; font-size:13.5px; color:var(--text1); line-height:1.4; }
+.np-razones li i { font-size:18px; color:var(--text2); flex-shrink:0; margin-top:1px; }
+.np-razones li.fuerte { background:var(--red-l); color:var(--red-d); font-weight:600; } .np-razones li.fuerte i { color:var(--accent2); }
+.np-chk { display:flex; gap:10px; align-items:center; text-align:left; font-size:13.5px; color:var(--text1); background:var(--surface2); border-radius:12px; padding:10px 12px; cursor:pointer; margin-bottom:14px; }
+.np-chk input { width:20px; height:20px; accent-color:var(--accent2); flex-shrink:0; }
+.np-botones { display:flex; flex-direction:column; gap:8px; }
+.np-botones button { width:100%; padding:14px; font-size:15px; }
+.np-si { color:var(--accent2) !important; border-color:var(--red-m) !important; }
+.np-si:disabled { opacity:.4; cursor:not-allowed; }
 
 /* ── Colores con significado (para no confundirse) ──────────────────────────────
    verde = cobrado/pagado · rojo = vencido/por cobrar · ámbar = hoy · naranja = pronto
@@ -1209,6 +1254,23 @@ body.montos-ocultos .gr-leyenda strong, body.montos-ocultos .gr-caja text.gr-eje
 </div>
 
 <!-- VER COMPROBANTE -->
+<!-- AVISO GRANDE: PRESTARLE A ALGUIEN DE LA LISTA DE NO PRESTAR -->
+<div class="np-alerta" id="np-alerta" role="alertdialog" aria-modal="true" aria-labelledby="np-alerta-tit">
+  <div class="np-caja">
+    <button class="np-x" onclick="npAlertaResponder(false)" aria-label="Cerrar"><i class="ti ti-x"></i></button>
+    <div class="np-grande"><i class="ti ti-ban"></i></div>
+    <h2 id="np-alerta-tit">¿Seguro que le vas a prestar?</h2>
+    <p id="np-alerta-sub"></p>
+    <div class="np-por">Por qué te avisamos</div>
+    <ul class="np-razones" id="np-alerta-razones"></ul>
+    <label class="np-chk"><input type="checkbox" id="np-alerta-chk" onchange="document.getElementById('np-alerta-si').disabled = !this.checked"><span>Entiendo el riesgo y quiero prestarle de todas formas</span></label>
+    <div class="np-botones">
+      <button class="btn-save np-no" onclick="npAlertaResponder(false)"><i class="ti ti-hand-stop"></i>No prestarle</button>
+      <button class="btn-cancel np-si" id="np-alerta-si" onclick="npAlertaResponder(true)" disabled>Prestarle de todas formas</button>
+    </div>
+  </div>
+</div>
+
 <div class="overlay" id="informe-overlay" style="z-index:480" onclick="if(event.target===this) this.classList.remove('open')">
   <div class="modal" style="max-width:520px">
     <div class="modal-header"><div><div class="mes-panel-label">Informe de crédito</div><span class="modal-title" id="informe-titulo"></span></div>
@@ -1474,8 +1536,23 @@ body.montos-ocultos .gr-leyenda strong, body.montos-ocultos .gr-caja text.gr-eje
     </div>
     <div class="field"><label for="c-direccion">Dirección (opcional)</label><input id="c-direccion" placeholder="Barrio, calle, ciudad"></div>
     <div class="field"><label for="c-notas">Notas (opcional)</label><textarea id="c-notas" placeholder="Referencias, como paga, lo que quieras recordar"></textarea></div>
-    <label class="check-linea check-noprestar"><input type="checkbox" id="c-noprestar" onchange="document.getElementById('c-noprestar-motivo-wrap').style.display = this.checked ? '' : 'none'"> No volver a prestarle (lista de no prestar)</label>
-    <div class="field" id="c-noprestar-motivo-wrap" style="display:none"><label for="c-noprestar-motivo">Motivo (opcional)</label><input id="c-noprestar-motivo" placeholder="Ej: no pago el último préstamo"></div>
+    <div class="np-toggle" id="c-np-card">
+      <label class="np-fila" for="c-noprestar">
+        <span class="np-ico"><i class="ti ti-ban"></i></span>
+        <span class="np-txt"><strong>Lista de no prestar</strong><span>Antes de prestarle te sale un aviso grande para confirmar</span></span>
+        <span class="sw"><input type="checkbox" id="c-noprestar" onchange="npToggleForm()"><i></i></span>
+      </label>
+      <div id="c-noprestar-motivo-wrap" style="display:none">
+        <label for="c-noprestar-motivo" class="np-lbl">¿Por qué?</label>
+        <div class="np-motivos">
+          <button type="button" onclick="npMotivo('No pagó el préstamo')">No pagó</button>
+          <button type="button" onclick="npMotivo('Pagó con mucho atraso')">Mucho atraso</button>
+          <button type="button" onclick="npMotivo('No contesta ni da la cara')">No contesta</button>
+          <button type="button" onclick="npMotivo('Incumple lo que promete')">Incumple promesas</button>
+        </div>
+        <input id="c-noprestar-motivo" class="np-input" placeholder="Escribe el motivo (opcional)">
+      </div>
+    </div>
     <div class="modal-footer" style="justify-content:space-between">
       <button class="btn-cancel btn-peligro" onclick="eliminarClienteActual()"><i class="ti ti-trash"></i>Eliminar</button>
       <div style="display:flex;gap:10px;flex:1;justify-content:flex-end">
@@ -2938,7 +3015,9 @@ function renderPerfil(primeraVez) {
         (c.direccion ? '<div class="perfil-sub"><i class="ti ti-map-pin"></i> ' + esc(c.direccion) + '</div>' : '') +
       '</div>' +
     '</div>' +
-    (c.noPrestar ? '<div class="perfil-noprestar"><i class="ti ti-ban"></i> <strong>No prestar.</strong> ' + (c.noPrestarMotivo ? esc(c.noPrestarMotivo) : 'Esta en tu lista de no confiables.') + '</div>' : '') +
+    (c.noPrestar ? '<div class="perfil-noprestar"><span class="np-ico"><i class="ti ti-ban"></i></span><div class="np-txt"><strong>No prestar</strong>' +
+      '<span>' + (c.noPrestarMotivo ? esc(c.noPrestarMotivo) : 'Está en tu lista de no prestar') + (c.noPrestarFecha ? ' · desde el ' + dateStr(c.noPrestarFecha) : '') + '</span></div>' +
+      '<button class="np-quitar" onclick="quitarNoPrestar(\'' + escJs(c.id) + '\')">Quitar</button></div>' : '') +
     (c.notas ? '<div class="perfil-notas">' + esc(c.notas).replace(/\n/g, '<br>') + '</div>' : '') +
     '<div class="perfil-contacto">' +
       (tel ? '<a class="btn-sm btn-wa" href="https://wa.me/' + tel + '" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>' +
@@ -3398,28 +3477,32 @@ function puntajeCliente(c, hasta) {
   // 1. Puntualidad
   var aTiempo = evaluadas.filter(function(q) { return q.pagada && q.dias <= 0; }).length;
   var conAtraso = evaluadas.filter(function(q) { return q.dias > 0; });
+  var tardePagadas = conAtraso.filter(function(q) { return q.pagada; }), sinPagar = conAtraso.filter(function(q) { return !q.pagada; });
   var prom1 = evaluadas.reduce(function(s2, q) { return s2 + notaAtraso(q.dias); }, 0) / evaluadas.length;
-  var promDias = conAtraso.length ? Math.round(conAtraso.reduce(function(s2, q) { return s2 + q.dias; }, 0) / conAtraso.length) : 0;
+  var promDias = tardePagadas.length ? Math.round(tardePagadas.reduce(function(s2, q) { return s2 + q.dias; }, 0) / tardePagadas.length) : 0;
   r.factores.push({nombre: 'Puntualidad', peso: 40, valor: prom1, ico: 'clock-check',
-    frase: 'Pagó ' + aTiempo + ' de ' + evaluadas.length + ' cuota' + (evaluadas.length === 1 ? '' : 's') + ' a tiempo' + (promDias ? ' · se atrasa ' + txtDias(promDias) + ' en promedio' : '')});
+    frase: 'Pagó ' + aTiempo + ' de ' + evaluadas.length + ' cuota' + (evaluadas.length === 1 ? '' : 's') + ' a tiempo' +
+      (tardePagadas.length ? ' · ' + tardePagadas.length + ' tarde (' + txtDias(promDias) + ' en promedio)' : '') +
+      (sinPagar.length ? ' · ' + sinPagar.length + ' vencida' + (sinPagar.length === 1 ? '' : 's') + ' sin pagar' : '')});
   // 2. Mora actual
   var vMora = mora.max === 0 ? 1 : mora.max <= 7 ? 0.7 : mora.max <= 15 ? 0.45 : mora.max <= 30 ? 0.25 : mora.max <= 60 ? 0.1 : 0;
   r.factores.push({nombre: 'Mora actual', peso: 25, valor: vMora, ico: 'alert-triangle',
     frase: mora.n ? 'Tiene ' + mora.n + ' cuota' + (mora.n === 1 ? '' : 's') + ' vencida' + (mora.n === 1 ? '' : 's') + ' por ' + money(mora.valor) + ', la más antigua con ' + txtDias(mora.max) : 'No tiene cuotas vencidas'});
   // 3. Promesas
-  var vProm = prom.n ? prom.suma / prom.n : 0.85;
+  var vProm = prom.n ? prom.suma / prom.n : Math.min(0.85, prom1);
   r.factores.push({nombre: 'Promesas', peso: 15, valor: vProm, ico: 'calendar-check',
-    frase: prom.n ? 'Cumplió a tiempo ' + (prom.n - prom.falla - prom.tarde) + ' de ' + prom.n + ' promesa' + (prom.n === 1 ? '' : 's') + (prom.tarde ? ' · ' + (prom.tarde === 1 ? '1 la pagó tarde' : prom.tarde + ' las pagó tarde') : '') + (prom.falla ? ' · ' + (prom.falla === 1 ? '1 no la cumplió' : prom.falla + ' no las cumplió') : '') : 'No ha tenido que pedir plazo'});
+    frase: prom.n ? 'Cumplió a tiempo ' + (prom.n - prom.falla - prom.tarde) + ' de ' + prom.n + ' promesa' + (prom.n === 1 ? '' : 's') + (prom.tarde ? ' · ' + (prom.tarde === 1 ? '1 la pagó tarde' : prom.tarde + ' las pagó tarde') : '') + (prom.falla ? ' · ' + (prom.falla === 1 ? '1 no la cumplió' : prom.falla + ' no las cumplió') : '') : 'No ha hecho promesas de pago (cuenta igual que su puntualidad)'});
   // 4. Historial
   var meses = primera ? Math.max(0, diasEntreISO(primera, hoy) / 30) : 0;
   var pagadoTotal = idxs.reduce(function(s2, i) { return s2 + pt0(debtors[i]); }, 0);
   function pt0(d) { return (d.abonos || []).filter(function(a) { return a.fecha && a.fecha <= hoy; }).reduce(function(t, a) { return t + (parseFloat(a.monto) || 0); }, 0); }
-  r.factores.push({nombre: 'Historial', peso: 10, valor: 0.5 * Math.min(1, pagados / 3) + 0.5 * Math.min(1, meses / 12), ico: 'history',
+  r.factores.push({nombre: 'Historial', peso: 10, valor: pagadoTotal > 0 ? 0.5 * Math.min(1, pagados / 3) + 0.5 * Math.min(1, meses / 12) : 0, ico: 'history',
     frase: pagados + ' préstamo' + (pagados === 1 ? '' : 's') + ' pagado' + (pagados === 1 ? '' : 's') + ' · te ha pagado ' + money(pagadoTotal) + (primera ? ' · cliente desde ' + MESES[parseInt(primera.slice(5, 7), 10) - 1].toLowerCase() + ' ' + primera.slice(0, 4) : '')});
   // 5. Forma de pagar
-  var completas = abonos ? Math.min(1, cuotasPagadas / abonos) : 1, pctAntes = cuotasPagadas ? antes / cuotasPagadas : 0;
-  r.factores.push({nombre: 'Forma de pagar', peso: 10, valor: Math.min(1, completas * 0.75 + pctAntes * 0.25 + (completas >= 1 ? 0.1 : 0)), ico: 'coins',
-    frase: (completas >= 0.9 ? 'Paga las cuotas completas' : 'Suele pagar por partes (' + abonos + ' abonos para ' + cuotasPagadas + ' cuotas)') + (antes ? ' · adelantó ' + antes + ' cuota' + (antes === 1 ? '' : 's') : '')});
+  var completas = abonos ? Math.min(1, cuotasPagadas / abonos) : 0, pctAntes = cuotasPagadas ? antes / cuotasPagadas : 0;
+  r.factores.push({nombre: 'Forma de pagar', peso: 10, valor: !abonos ? 0 : Math.min(1, completas * 0.75 + pctAntes * 0.25 + (completas >= 1 ? 0.1 : 0)), ico: 'coins',
+    frase: !abonos ? 'No ha hecho ningún pago' : !cuotasPagadas ? 'Ha abonado ' + abonos + ' vez' + (abonos === 1 ? '' : 'es') + ' pero no ha completado ninguna cuota' :
+      (completas >= 0.9 ? 'Paga las cuotas completas' : 'Suele pagar por partes (' + abonos + ' abonos para ' + cuotasPagadas + ' cuotas)') + (antes ? ' · adelantó ' + antes + ' cuota' + (antes === 1 ? '' : 's') : '')});
   r.puntaje = Math.round(r.factores.reduce(function(s2, f) { return s2 + f.peso * f.valor; }, 0));
   r.stats = {aTiempo: aTiempo, evaluadas: evaluadas.length, moraMax: mora.max, moraValor: mora.valor, promOk: prom.n - prom.falla - prom.tarde, promN: prom.n, meses: Math.floor(meses), pagados: pagados};
   r.nivel = nivelPuntaje(r.puntaje);
@@ -3429,7 +3512,8 @@ function puntajeCliente(c, hasta) {
   if (pagadasEv.length >= 3 && !conAtraso.length) r.insignias.push({txt: 'Nunca se ha atrasado', ico: 'shield-check', bien: true});
   if (prom.n && !prom.falla && !prom.tarde) r.insignias.push({txt: 'Cumple sus promesas', ico: 'heart-handshake', bien: true});
   if (pagados) r.insignias.push({txt: pagados + ' préstamo' + (pagados === 1 ? '' : 's') + ' pagado' + (pagados === 1 ? '' : 's'), ico: 'circle-check', bien: true});
-  if (primera) r.insignias.push({txt: 'Cliente desde ' + MESES[parseInt(primera.slice(5, 7), 10) - 1].toLowerCase() + ' ' + primera.slice(0, 4), ico: 'calendar', bien: true});
+  if (!abonos) r.insignias.push({txt: 'No ha hecho ningún pago', ico: 'cash-off', bien: false});
+  if (primera && abonos) r.insignias.push({txt: 'Cliente desde ' + MESES[parseInt(primera.slice(5, 7), 10) - 1].toLowerCase() + ' ' + primera.slice(0, 4), ico: 'calendar', bien: true});
   if (conAtraso.length / evaluadas.length > 0.5) r.insignias.push({txt: 'Se atrasa seguido', ico: 'clock-exclamation', bien: false});
   if (prom.falla >= 2) r.insignias.push({txt: 'Ha fallado ' + prom.falla + ' promesas', ico: 'calendar-x', bien: false});
   if (mora.n) r.insignias.push({txt: 'En mora', ico: 'alert-triangle', bien: false});
@@ -3513,6 +3597,58 @@ function abrirInformeCredito(cid) {
   sonido('abrir');
   document.getElementById('informe-overlay').classList.add('open');
 }
+
+
+/* ════════════════════ LISTA DE NO PRESTAR ════════════════════ */
+function npToggleForm() {
+  var on = document.getElementById('c-noprestar').checked;
+  document.getElementById('c-noprestar-motivo-wrap').style.display = on ? '' : 'none';
+  document.getElementById('c-np-card').classList.toggle('on', on);
+  sonido(on ? 'aviso' : 'tap');
+}
+function npMotivo(txt) { document.getElementById('c-noprestar-motivo').value = txt; sonido('tap'); }
+async function quitarNoPrestar(cid) {
+  var c = clientePorId(cid); if (!c) return;
+  var ok = await ddPreguntar({titulo: '¿Quitar a ' + c.nombre + ' de la lista de no prestar?', icono: 'ban', texto: 'Ya no te saldrá el aviso al prestarle.', si: 'Sí, quitar', no: 'Cancelar'});
+  if (!ok) return;
+  delete c.noPrestar; delete c.noPrestarMotivo; delete c.noPrestarFecha;
+  guardarClientesLocal(); persist(); renderList();
+  showToast(c.nombre + ' ya no está en la lista de no prestar', 3000, 'guardar');
+}
+/* Razones concretas para no prestarle (lista, mora, deuda, puntaje, promesas) */
+function razonesRiesgo(c) {
+  var r = resumenCliente(c), pj = puntajeCliente(c), mora = moraCliente(r.idxs), lista = [];
+  if (c.noPrestar) {
+    lista.push({ico: 'ban', txt: 'Lo pusiste en tu lista de no prestar' + (c.noPrestarFecha ? ' el ' + dateStr(c.noPrestarFecha) : ''), fuerte: true});
+    if (c.noPrestarMotivo) lista.push({ico: 'message-report', txt: 'Motivo: "' + c.noPrestarMotivo + '"', fuerte: true});
+  }
+  if (mora.cuotas) lista.push({ico: 'alert-triangle', txt: 'Tiene ' + mora.cuotas + ' cuota' + (mora.cuotas === 1 ? '' : 's') + ' vencida' + (mora.cuotas === 1 ? '' : 's') + ' por ' + money(mora.valor) + ', con ' + txtDias(mora.maxDias) + ' de atraso', fuerte: true});
+  if (r.saldo > 0.5) lista.push({ico: 'cash', txt: 'Todavía te debe ' + money(r.saldo) + ' en ' + r.activos + ' préstamo' + (r.activos === 1 ? '' : 's')});
+  if (pj.puntaje !== null) lista.push({ico: 'shield-half', txt: 'Puntaje de confianza: ' + pj.puntaje + ' de 100 (' + pj.nivel.nombre + ')', fuerte: pj.puntaje < 30});
+  var fallas = (c.promesas || []).filter(function(p) { return promesaValida(p) && ['incumplida', 'reprogramada'].indexOf(estadoPromesa(c, p)) >= 0; }).length;
+  if (fallas) lista.push({ico: 'calendar-x', txt: 'No cumplió ' + fallas + ' promesa' + (fallas === 1 ? '' : 's') + ' de pago'});
+  if (pj.puntaje !== null && pj.stats && !pj.stats.aTiempo && pj.stats.evaluadas) lista.push({ico: 'clock-x', txt: 'No ha pagado ninguna cuota a tiempo'});
+  return {lista: lista, pj: pj};
+}
+function clienteRiesgoso(c) { return !!(c && c.noPrestar); }
+/* Aviso grande antes de prestarle a alguien de la lista (o de alto riesgo). No se cierra solo:
+   hay que elegir "No prestarle" o marcar "Entiendo el riesgo" y luego "Prestarle de todas formas". */
+var _npResolver = null, _riesgoAceptado = null;
+function alertaRiesgo(c) {
+  return new Promise(function(res) {
+    var rz = razonesRiesgo(c), enLista = !!c.noPrestar;
+    document.getElementById('np-alerta-tit').textContent = enLista ? '¿Seguro que le vas a prestar?' : 'Cliente de alto riesgo';
+    document.getElementById('np-alerta-sub').innerHTML = '<strong>' + esc(c.nombre) + '</strong> ' + (enLista ? 'está en tu lista de <strong>NO PRESTAR</strong>.' : 'tiene un puntaje de confianza muy bajo.');
+    document.getElementById('np-alerta-razones').innerHTML = rz.lista.map(function(x) {
+      return '<li class="' + (x.fuerte ? 'fuerte' : '') + '"><i class="ti ti-' + x.ico + '"></i><span>' + esc(x.txt) + '</span></li>'; }).join('');
+    var chk = document.getElementById('np-alerta-chk'), si = document.getElementById('np-alerta-si');
+    chk.checked = false; si.disabled = true;
+    _npResolver = function(v) { document.getElementById('np-alerta').classList.remove('open'); _npResolver = null; if (v) _riesgoAceptado = c.id; res(v); };
+    document.getElementById('np-alerta').classList.add('open');
+    sonido('error');
+  });
+}
+function npAlertaResponder(v) { if (_npResolver) _npResolver(v); }
 
 /* ════════════════════ PROMESAS DE PAGO (compromisos) ════════════════════
    Cuando un cliente pide plazo: que dia dijo que paga y cuanto. Se guardan en el cliente
@@ -3815,9 +3951,13 @@ function formBuscarCliente() {
   }).join('') + (res.length ? '<div class="sug-nota">¿Es alguno de ellos? Tócalo para agregarle el préstamo. Si no, sigue escribiendo para crear un cliente nuevo.</div>' : '');
 }
 
-function formElegirCliente(id, bloqueado) {
+async function formElegirCliente(id, bloqueado, desdePerfil) {
   var c = clientePorId(id);
   if (!c) return;
+  if (clienteRiesgoso(c) && _riesgoAceptado !== c.id && editId === null) {
+    var seguir = await alertaRiesgo(c);
+    if (!seguir) { if (bloqueado || desdePerfil) closeModal(); else formQuitarCliente(); return; }
+  }
   formClienteId = id;
   document.getElementById('f-sugerencias').innerHTML = '';
   document.getElementById('f-cliente-nuevo').style.display = 'none';
@@ -3828,7 +3968,7 @@ function formElegirCliente(id, bloqueado) {
   document.getElementById('f-cliente-datos').innerHTML = esc([c.cedula ? 'C.C. ' + c.cedula : '', c.telefono].filter(Boolean).join(' · ') || 'Sin cédula ni teléfono') +
     '<div class="form-puntaje">' + circuloPuntaje(pj) + '<span>' + pj.nivel.nombre + '</span></div>' +
     (!c.noPrestar && pj.puntaje !== null ? '<div class="pt-rec ' + rec.clase + ' form-rec"><i class="ti ti-' + rec.ico + '"></i>' + esc(rec.txt) + '</div>' : '') +
-    (c.noPrestar ? '<div class="form-noprestar"><i class="ti ti-ban"></i> En tu lista de no prestar' + (c.noPrestarMotivo ? ': ' + esc(c.noPrestarMotivo) : '') + '</div>' : '');
+    (c.noPrestar ? '<div class="form-noprestar"><i class="ti ti-ban"></i><span><strong>En tu lista de no prestar</strong>' + (c.noPrestarMotivo ? esc(c.noPrestarMotivo) : 'Confirmaste que quieres prestarle de todas formas') + '</span></div>' : '');
   document.getElementById('f-cliente-cambiar').style.display = bloqueado ? 'none' : '';
 }
 
@@ -3850,6 +3990,7 @@ function abrirClienteForm() {
   document.getElementById('c-noprestar').checked = !!c.noPrestar;
   document.getElementById('c-noprestar-motivo').value = c.noPrestarMotivo || '';
   document.getElementById('c-noprestar-motivo-wrap').style.display = c.noPrestar ? '' : 'none';
+  document.getElementById('c-np-card').classList.toggle('on', !!c.noPrestar);
   document.getElementById('cliente-overlay').classList.add('open');
 }
 function cerrarClienteForm() { document.getElementById('cliente-overlay').classList.remove('open'); }
@@ -3932,7 +4073,7 @@ function openModal(id, clienteId) {
   formClienteId = null;
   ['f-nombre','f-cedula','f-telefono'].forEach(function(k) { document.getElementById(k).value = ''; });
   var cid = d ? d.clienteId : clienteId;
-  if (cid && clientePorId(cid)) formElegirCliente(cid, !!d);
+  if (cid && clientePorId(cid)) formElegirCliente(cid, !!d, true);
   else formQuitarCliente();
   if (d && !cid) {
     // Prestamo antiguo sin cliente: se muestran sus datos para no perderlos
@@ -3963,6 +4104,7 @@ function openModal(id, clienteId) {
 
 function closeModal() {
   document.getElementById('overlay').classList.remove('open');
+  _riesgoAceptado = null;   // la proxima vez se vuelve a avisar
   document.getElementById('f-sugerencias').innerHTML = '';
   editId = null;
   editUid = null;
@@ -4082,10 +4224,8 @@ async function saveDebtor() {
   }
 
   // Cliente en la lista de "no prestar": se pregunta antes de un prestamo nuevo
-  if (!anterior && cliente.noPrestar) {
-    var prestar = await ddPreguntar({titulo: cliente.nombre + ' está en tu lista de no prestar', icono: 'ban', peligro: true,
-      texto: (cliente.noPrestarMotivo ? 'Motivo: ' + cliente.noPrestarMotivo + '\n\n' : '') + '¿Quieres prestarle de todas formas?',
-      si: 'Sí, prestarle', no: 'No prestar', peligro: true});
+  if (!anterior && clienteRiesgoso(cliente) && _riesgoAceptado !== cliente.id) {
+    var prestar = await alertaRiesgo(cliente);
     if (!prestar) return;
   }
   sonido(anterior ? 'guardar' : 'prestar');   // suena ya, antes de guardar y redibujar
