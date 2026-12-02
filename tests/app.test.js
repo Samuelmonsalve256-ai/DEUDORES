@@ -640,7 +640,7 @@ const legado = [
   ok(calC.p >= 85 && calC.n === 'Excelente' && calL.p < 30 && calL.n === 'Alto riesgo', '3.1 puntaje de confianza: Maria (paga a tiempo) ' + calC.p + ' ' + calC.n + ', Luis (45 días de mora) ' + calL.p + ' ' + calL.n);
   await evalua(E, id => abrirPerfil(id), luisId);
   await espera(300);
-  ok(await E.locator('.perfil-cal .pchip').count() === 1 && await E.locator('#perfil .cr-card').count() === 1, '3.1 el puntaje se ve junto al nombre y en la tarjeta de calificación del perfil');
+  ok(await E.locator('#perfil .perfil-cab .pchip').count() === 0 && await E.locator('#list .pchip').count() === 0 && await E.locator('#perfil .cr-card').count() === 1, '3.1 el puntaje se ve solo en la tarjeta de calificación (no junto al nombre)');
   await E.locator('#perfil .cr-card').click();
   await E.waitForSelector('#informe-overlay.open');
   const inf = await E.locator('#informe-cuerpo').innerText(), nk = await E.locator('#informe-cuerpo .inf-kpi').count();
@@ -712,6 +712,7 @@ const legado = [
   await E.waitForSelector('#np-alerta.open', {timeout: 5000});
   const npTxt = await E.locator('#np-alerta').innerText();
   ok(/NO PRESTAR/.test(npTxt) && /Lo pusiste en tu lista/i.test(npTxt), '3.5 al prestarle sale el aviso grande con el porqué');
+  ok(await evalua(E, () => !!SONIDOS.alerta && (SND.ultimoNombre === 'alerta' || !SND.ctx)), '3.5 el aviso suena con su propio sonido de alerta');
   ok(await E.locator('#np-alerta-si').isDisabled(), '3.5 "Prestarle de todas formas" está bloqueado hasta marcar "Entiendo el riesgo"');
   await espera(1500);
   ok(await E.isVisible('#np-alerta.open'), '3.5 el aviso no se quita solo');

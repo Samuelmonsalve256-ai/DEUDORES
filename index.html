@@ -327,8 +327,6 @@ body.tab-analisis .top-header .btn-add { display:none; }
 .perfil-nombre { font-weight:800; font-size:22px; letter-spacing:-.02em; line-height:1.15; word-break:break-word; }
 .perfil-sub { font-size:13.5px; color:var(--text2); margin-top:3px; display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
 .perfil-sub i { font-size:15px; color:var(--text3); }
-.perfil-cal { margin-top:4px; }
-.perfil-cal-detalle { font-size:12.5px; color:var(--text3); margin:-4px 0 12px; }
 .perfil-notas { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); padding:11px 13px; font-size:13.5px; color:var(--text2); margin-bottom:12px; }
 .perfil-contacto { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
 .docs-fila { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
@@ -693,7 +691,6 @@ body.montos-ocultos .prom-monto, body.montos-ocultos .cal-sub, body.montos-ocult
 
 
 /* ── Puntaje en el formulario del préstamo ── */
-.form-puntaje { display:flex; align-items:center; gap:7px; margin-top:6px; font-weight:600; color:var(--text1); }
 .form-rec { margin-top:6px; padding:7px 10px; font-size:12.5px; }
 .form-rec i { font-size:16px; }
 
@@ -702,8 +699,6 @@ body.montos-ocultos .prom-monto, body.montos-ocultos .cal-sub, body.montos-ocult
 .pchip.grande { min-width:38px; height:28px; font-size:14px; border-radius:14px; }
 .p-exc { background:#13795B; } .p-bue { background:#3E9B6E; } .p-reg { background:#B7791F; } .p-rie { background:#C2620F; } .p-alt { background:#C8423B; } .p-nue { background:#C3C9D2; }
 .nom-txt { overflow:hidden; text-overflow:ellipsis; }
-.perfil-cal { display:flex; align-items:center; gap:7px; }
-.perfil-cal-txt { font-size:13.5px; font-weight:600; color:var(--text1); }
 .pt-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; margin-bottom:14px; box-shadow:var(--shadow); }
 .pt-cab { display:flex; justify-content:space-between; align-items:center; gap:8px; }
 .pt-tit { font-weight:700; font-size:15px; display:flex; align-items:center; gap:8px; }
@@ -2225,7 +2220,10 @@ var SONIDOS = {
   pagar:    [523, 659, 784, 1047, 1319].map(function(f, i) { return {f:f, t:i * .085, d:.32, v:.2}; }).concat([{f:2093, t:.42, d:.5, v:.06}]),
   // Préstamo nuevo: dos notas firmes
   prestar:  [{f:440, d:.14, v:.16}, {f:660, t:.09, d:.16, v:.16}, {f:880, t:.18, d:.24, v:.12}],
-  desbloquear: [{f:880, d:.08, v:.1}, {f:1320, t:.06, d:.14, v:.1}]
+  desbloquear: [{f:880, d:.08, v:.1}, {f:1320, t:.06, d:.14, v:.1}],
+  // Alerta de "no prestar": dos tonos que suben y bajan, dos veces
+  alerta: [{f:988, d:.2, v:.26}, {f:740, t:.2, d:.22, v:.26}, {f:988, t:.48, d:.2, v:.26}, {f:740, t:.68, d:.3, v:.26},
+           {f:1976, d:.12, v:.05, tipo:'triangle'}, {f:1976, t:.48, d:.12, v:.05, tipo:'triangle'}]
 };
 function sonido(nombre) {
   if (!SND.on) return;
@@ -2698,7 +2696,7 @@ function tarjetaCliente(c, r, resumenes) {
       '<div class="debtor-left">' +
         avatarHTML(c, 'avatar') +
         '<div class="debtor-text">' +
-          '<div class="debtor-name">' + (c.noPrestar ? '<span class="np-tag" title="No prestar"><i class="ti ti-ban"></i></span> ' : '') + '<span class="nom-txt">' + esc(c.nombre) + '</span>' + circuloPuntaje(puntajeCliente(c)) + '</div>' +
+          '<div class="debtor-name">' + (c.noPrestar ? '<span class="np-tag" title="No prestar"><i class="ti ti-ban"></i></span> ' : '') + '<span class="nom-txt">' + esc(c.nombre) + '</span></div>' +
           '<div class="debtor-concept">' + sub + '</div>' +
         '</div>' +
       '</div>' +
@@ -3010,7 +3008,6 @@ function renderPerfil(primeraVez) {
         '<span class="perfil-foto-cam">' + (fotoPend ? '<i class="ti ti-cloud-upload"></i>' : '<i class="ti ti-camera"></i>') + '</span></button>' +
       '<div class="perfil-datos">' +
         '<div class="perfil-nombre">' + esc(c.nombre) + '</div>' +
-        '<div class="perfil-cal">' + circuloPuntaje(puntajeCliente(c)) + ' <span class="perfil-cal-txt">' + puntajeCliente(c).nivel.nombre + '</span></div>' +
         '<div class="perfil-sub">' + (c.cedula ? 'C.C. ' + esc(c.cedula) : 'Sin cédula') + (c.telefono ? ' &middot; ' + esc(c.telefono) : '') + '</div>' +
         (c.direccion ? '<div class="perfil-sub"><i class="ti ti-map-pin"></i> ' + esc(c.direccion) + '</div>' : '') +
       '</div>' +
@@ -3645,7 +3642,8 @@ function alertaRiesgo(c) {
     chk.checked = false; si.disabled = true;
     _npResolver = function(v) { document.getElementById('np-alerta').classList.remove('open'); _npResolver = null; if (v) _riesgoAceptado = c.id; res(v); };
     document.getElementById('np-alerta').classList.add('open');
-    sonido('error');
+    sonido('alerta');
+    try { if (navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch(e) {}
   });
 }
 function npAlertaResponder(v) { if (_npResolver) _npResolver(v); }
@@ -3946,7 +3944,7 @@ function formBuscarCliente() {
   box.innerHTML = res.map(function(c) {
     var r = resumenCliente(c);
     return '<button type="button" class="sug" onclick="formElegirCliente(\'' + escJs(c.id) + '\')">' +
-      '<strong>' + (c.noPrestar ? '<i class="ti ti-ban"></i> ' : '') + esc(c.nombre) + ' ' + circuloPuntaje(puntajeCliente(c)) + '</strong><span>' + (c.cedula ? 'C.C. ' + esc(c.cedula) + ' · ' : '') +
+      '<strong>' + (c.noPrestar ? '<i class="ti ti-ban"></i> ' : '') + esc(c.nombre) + '</strong><span>' + (c.cedula ? 'C.C. ' + esc(c.cedula) + ' · ' : '') +
       (r.saldo > 0.5 ? 'debe <span class="monto">' + money(r.saldo) + '</span>' : r.idxs.length + ' préstamo' + (r.idxs.length === 1 ? '' : 's')) + '</span></button>';
   }).join('') + (res.length ? '<div class="sug-nota">¿Es alguno de ellos? Tócalo para agregarle el préstamo. Si no, sigue escribiendo para crear un cliente nuevo.</div>' : '');
 }
@@ -3966,7 +3964,6 @@ async function formElegirCliente(id, bloqueado, desdePerfil) {
   // Datos, calificacion y si esta en la lista de no prestar: para decidir antes de prestar
   var pj = puntajeCliente(c), rec = recomendacionPuntaje(c, pj);
   document.getElementById('f-cliente-datos').innerHTML = esc([c.cedula ? 'C.C. ' + c.cedula : '', c.telefono].filter(Boolean).join(' · ') || 'Sin cédula ni teléfono') +
-    '<div class="form-puntaje">' + circuloPuntaje(pj) + '<span>' + pj.nivel.nombre + '</span></div>' +
     (!c.noPrestar && pj.puntaje !== null ? '<div class="pt-rec ' + rec.clase + ' form-rec"><i class="ti ti-' + rec.ico + '"></i>' + esc(rec.txt) + '</div>' : '') +
     (c.noPrestar ? '<div class="form-noprestar"><i class="ti ti-ban"></i><span><strong>En tu lista de no prestar</strong>' + (c.noPrestarMotivo ? esc(c.noPrestarMotivo) : 'Confirmaste que quieres prestarle de todas formas') + '</span></div>' : '');
   document.getElementById('f-cliente-cambiar').style.display = bloqueado ? 'none' : '';
